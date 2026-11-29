@@ -162,7 +162,13 @@ export function Guide() {
   );
 }
 
+/** The form starts from the role in the address, so it is rebuilt when that role changes (a link in the header, say). */
 export function SignIn() {
+  const { query } = useLocation();
+  return <SignInForm key={query.get('role') ?? ''} />;
+}
+
+function SignInForm() {
   const { path, query } = useLocation();
   usePageTitle(S.signin.title, path);
   const session = useSession();

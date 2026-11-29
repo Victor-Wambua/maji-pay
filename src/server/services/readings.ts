@@ -127,7 +127,7 @@ function readingContext(ctx: Ctx, meter: MeterRow, period: string): Context {
 
 const fmt = (n: number) => n.toLocaleString('en-KE');
 
-function refusal(a: Extract<Assessment, { ok: false }>): AppError {
+function refusal(a: Extract<Assessment, { ok: false }>, field = 'value'): AppError {
   switch (a.reason) {
     case 'not_whole':
       return new AppError('validation', 'Enter the reading as a whole number, for example 1234.', {
@@ -141,7 +141,7 @@ function refusal(a: Extract<Assessment, { ok: false }>): AppError {
       return new AppError(
         'validation',
         `That is lower than the last reading (${fmt(a.previous ?? 0)}). Check the digits. If the meter was replaced, choose Meter replaced.`,
-        { field: 'value' },
+        { field },
       );
     case 'too_much':
       return new AppError(
@@ -434,7 +434,7 @@ export function replaceMeter(
       periodsCovered: rc.covered,
       previousWasEstimate: false,
     });
-    if (!a.ok) throw refusal(a);
+    if (!a.ok) throw refusal(a, 'finalReading');
     const finalValue = input.finalReading as number;
     const newMeterId = ctx.db.run(
       'INSERT INTO meters (connection_id, meter_no, installed_on) VALUES (?, ?, ?)',

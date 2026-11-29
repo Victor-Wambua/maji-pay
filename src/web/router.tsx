@@ -63,7 +63,7 @@ let firstView = true;
  */
 export function usePageTitle(title: string, path: string): void {
   useEffect(() => {
-    document.title = `${title} · Ada Fees`;
+    document.title = `${title} · Maji Pay`;
     if (firstView) {
       firstView = false;
       return;

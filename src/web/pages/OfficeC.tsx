@@ -728,7 +728,7 @@ function CandidateCard({
       {isManager ? (
         <div className="stack">
           <TextField
-            label={S.office.note}
+            label={S.office.decisionNote}
             value={note}
             maxLength={200}
             onChange={(e) => setNote(e.target.value)}
