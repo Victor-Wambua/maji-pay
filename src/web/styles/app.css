@@ -539,7 +539,6 @@ fieldset {
   align-items: center;
   gap: 0.45em;
   font-weight: 600;
-  white-space: nowrap;
 }
 .status::before {
   content: '';

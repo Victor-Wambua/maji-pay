@@ -40,7 +40,13 @@ export async function makeBills(page: Page): Promise<void> {
   await page.goto('/#/office/readings');
   await expect(page.getByRole('heading', { level: 1, name: 'Readings and bills' })).toBeVisible();
   const accept = page.getByRole('button', { name: 'Accept as it stands' });
-  while ((await accept.count()) > 0) {
+  const make = page.getByRole('button', { name: 'Make the bills' });
+  await expect(make).toBeVisible();
+  for (let i = 0; i < 40 && (await make.getAttribute('aria-disabled')) === 'true'; i++) {
+    if ((await accept.count()) === 0) {
+      await page.waitForTimeout(250);
+      continue;
+    }
     const card = page.locator('li.review-card').filter({ has: accept.first() }).first();
     const account = (await card.locator('strong.mono').first().innerText()).trim();
     await card.getByLabel(/Decision/).fill('Checked with the reader');

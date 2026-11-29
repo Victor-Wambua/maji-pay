@@ -71,7 +71,7 @@ test.describe('roles in the office', () => {
     expect(download.suggestedFilename()).toBe('KJ-0101-data.json');
     await page.getByRole('button', { name: 'Erase name and phone' }).click();
     await page.getByRole('dialog').getByRole('button', { name: 'Erase name and phone' }).click();
-    await expect(page.getByText('Erased.')).toBeVisible();
+    await expect(page.locator('#main').getByText('Erased.')).toBeVisible();
     await expect(page.getByText('Erased customer').first()).toBeVisible();
   });
 });
