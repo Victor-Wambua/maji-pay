@@ -17,7 +17,9 @@ describe('data minimisation, export and erase', () => {
         f.ctx.db.all(`SELECT * FROM ${t}`),
       ),
     );
-    assert.doesNotMatch(dump, /0700000\d{3}|254700000\d{3}|07\d{8}/);
+    // A phone number is a run of digits on its own: the 64-character phone hashes are hex and can
+    // contain "07" and eight digits by chance, so a match inside a hex run does not count.
+    assert.doesNotMatch(dump, /(?<![0-9a-f])(?:0700000\d{3}|254700000\d{3}|07\d{8})(?![0-9a-f])/);
     f.close();
   });
 

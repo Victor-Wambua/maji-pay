@@ -29,7 +29,7 @@ console.log(`${checked} relative links checked in ${md.length} Markdown files, $
 
 for (const url of process.argv.slice(2)) {
   let status = 0;
-  for (let i = 0; i < 12 && status !== 200; i++) {
+  for (let i = 0; i < 24 && status !== 200; i++) {
     status = await fetch(url, { redirect: 'follow' }).then(
       (r) => r.status,
       () => 0,
