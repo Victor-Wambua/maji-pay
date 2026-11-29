@@ -12,16 +12,18 @@ test.describe('the meter reader', () => {
     await expect(input).toBeFocused();
     const previous = Number((await page.locator('.entry-facts dd').first().innerText()).replace(/\D/g, ''));
     await input.fill(String(previous - 1));
-    await expect(page.getByText(/Use this month/)).toContainText('–');
+    await expect(page.locator('#main').getByText(/Use this month/)).toContainText('–');
     await page.getByRole('button', { name: 'Save and next' }).click();
-    await expect(page.getByText(/lower than the last reading/)).toBeVisible();
-    await expect(page.getByText(/choose Meter replaced/)).toBeVisible();
+    await expect(page.locator('#main').getByText(/lower than the last reading/)).toBeVisible();
+    await expect(page.locator('#main').getByText(/choose Meter replaced/)).toBeVisible();
     await expect(input).toHaveAttribute('aria-invalid', 'true');
 
     await input.fill(String(previous + 80));
-    await expect(page.getByText('Check this one')).toBeVisible();
+    await expect(page.locator('#main').getByText('Check this one')).toBeVisible();
     await expect(
-      page.getByText(/Possible leak, or a digit typed wrongly|Use is much higher than usual/),
+      page
+        .locator('#main')
+        .getByText(/Possible leak, or a digit typed wrongly|Use is much higher than usual/),
     ).toBeVisible();
     await page.getByRole('button', { name: 'Save and next' }).click();
     await expect(page.getByRole('heading', { level: 1, name: /KJ-0102/ })).toBeVisible();
@@ -32,7 +34,7 @@ test.describe('the meter reader', () => {
   }) => {
     await signIn(page, 'reader');
     await page.getByRole('link', { name: /Route 1/ }).click();
-    await expect(page.getByText('8 meters have no reading yet')).toBeVisible();
+    await expect(page.locator('#main').getByText('8 meters have no reading yet')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Submit this round' })).toHaveAttribute(
       'aria-disabled',
       'true',
@@ -57,8 +59,8 @@ test.describe('the meter reader', () => {
 
   test('the source meter is read once and then locked for the reader', async ({ page }) => {
     await signIn(page, 'reader');
-    await expect(page.getByText(/Saved: .* m³ produced this month/)).toBeVisible();
-    await expect(page.getByText(/already has a reading this month/)).toBeVisible();
+    await expect(page.locator('#main').getByText(/Saved: .* m³ produced this month/)).toBeVisible();
+    await expect(page.locator('#main').getByText(/already has a reading this month/)).toBeVisible();
   });
 
   test('keyboard only: Tab reaches the reading, Enter saves, the next meter opens', async ({ page }) => {

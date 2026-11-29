@@ -26,7 +26,7 @@ test.describe('the household', () => {
     await page.getByLabel('Amount (KES)').fill('300');
     await page.getByRole('button', { name: 'Send the prompt' }).click();
     await expect(page.getByRole('heading', { name: 'Confirming' })).toBeVisible();
-    await expect(page.getByText(/Nothing is counted as paid until then/)).toBeVisible();
+    await expect(page.locator('#main').getByText(/Nothing is counted as paid until then/)).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Payment received' })).toBeVisible({ timeout: 30_000 });
     const create = gw.callsTo(MOCK_HOST).find((c) => c.method === 'POST');
     expect(create?.body?.reference).toBe('KJ-0103');
@@ -44,7 +44,9 @@ test.describe('the household', () => {
     await page.getByRole('button', { name: 'Try again' }).click();
     await page.getByLabel('Amount (KES)').fill('5000');
     await page.getByRole('button', { name: 'Send the prompt' }).click();
-    await expect(page.getByText(/The mock gateway takes up to KES 1,000 for one prompt/)).toBeVisible();
+    await expect(
+      page.locator('#main').getByText(/The mock gateway takes up to KES 1,000 for one prompt/),
+    ).toBeVisible();
   });
 
   test('a late success is not applied: the household is told the office will check', async ({ page }) => {
@@ -65,7 +67,9 @@ test.describe('the household', () => {
     await expect(page.getByLabel('Phone number for the prompt')).toHaveValue('');
     await page.getByLabel('Phone number for the prompt').fill('0712 000 111');
     await page.getByRole('button', { name: 'Send a KES 1 test prompt' }).click();
-    await expect(page.getByText('Tick the box to confirm. It is asked every time.')).toBeVisible();
+    await expect(
+      page.locator('#main').getByText('Tick the box to confirm. It is asked every time.'),
+    ).toBeVisible();
     await page.getByLabel(/I understand this sends a real prompt/).check();
     await page.getByRole('button', { name: 'Send a KES 1 test prompt' }).click();
     await expect(page.getByRole('heading', { name: 'Test succeeded' })).toBeVisible({ timeout: 30_000 });

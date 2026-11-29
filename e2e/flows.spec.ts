@@ -18,8 +18,8 @@ test.describe('the guided path, start to finish', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Bills' })).toBeVisible();
     await page.getByRole('link', { name: /Open\s*KJ-0103/ }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Water bill' })).toBeVisible();
-    await expect(page.getByText('Standing charge')).toBeVisible();
-    await expect(page.getByText(/Total to pay/)).toBeVisible();
+    await expect(page.locator('#main').getByText('Standing charge')).toBeVisible();
+    await expect(page.locator('#main').getByText(/Total to pay/)).toBeVisible();
     await signOut(page);
 
     // 3. The household pays by mock prompt: "Confirming", then the receipt.
@@ -50,15 +50,20 @@ test.describe('the guided path, start to finish', () => {
     // 5. The dashboard shows the water that was not billed.
     await page.goto('/#/office');
     await expect(page.getByRole('heading', { name: 'Non-revenue water' })).toBeVisible();
-    await expect(page.getByText(/m³ · \d+\.\d %/).first()).toBeVisible();
-    await expect(page.getByText(/The books agree/)).toBeVisible();
+    await expect(
+      page
+        .locator('#main')
+        .getByText(/m³ · \d+\.\d %/)
+        .first(),
+    ).toBeVisible();
+    await expect(page.locator('#main').getByText(/The books agree/)).toBeVisible();
     await signOut(page);
 
     // 6. The manager closes the month.
     await signIn(page, 'manager', '/office/month');
     await page.getByRole('button', { name: 'Close the month' }).click();
     await page.getByRole('dialog').getByRole('button', { name: 'Close the month' }).click();
-    await expect(page.getByText(/is closed\. .* is open\./)).toBeVisible();
+    await expect(page.locator('#main').getByText(/is closed\. .* is open\./)).toBeVisible();
     await ready(page);
   });
 });

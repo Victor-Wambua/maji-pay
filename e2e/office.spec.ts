@@ -5,7 +5,7 @@ test.describe('roles in the office', () => {
   test('a reader who opens the office is sent to sign in as someone who may', async ({ page }) => {
     await signIn(page, 'reader');
     await page.goto('/#/office');
-    await expect(page.getByText('This page is for a different role.')).toBeVisible();
+    await expect(page.locator('#main').getByText('This page is for a different role.')).toBeVisible();
   });
 
   test('the treasurer sees what needs a decision and cannot approve a credit; the manager can, once it was asked by someone else', async ({
@@ -27,16 +27,16 @@ test.describe('roles in the office', () => {
   }) => {
     await signIn(page, 'treasurer', '/office/disconnections');
     await expect(page.getByRole('heading', { level: 1, name: 'Disconnections' })).toBeVisible();
-    await expect(page.getByText(/Nothing disconnects by itself/)).toBeVisible();
-    await expect(page.getByText('KJ-0106').first()).toBeVisible();
-    await expect(page.getByText('Only the manager decides.').first()).toBeVisible();
-    await expect(page.getByText(/reconnection fee of KES 500/)).toBeVisible();
+    await expect(page.locator('#main').getByText(/Nothing disconnects by itself/)).toBeVisible();
+    await expect(page.locator('#main').getByText('KJ-0106').first()).toBeVisible();
+    await expect(page.locator('#main').getByText('Only the manager decides.').first()).toBeVisible();
+    await expect(page.locator('#main').getByText(/reconnection fee of KES 500/)).toBeVisible();
     await signOut(page);
     await signIn(page, 'manager', '/office/disconnections');
     const card = page.locator('li.review-card').filter({ hasText: 'KJ-0106' });
     await card.getByLabel('Note').fill('Reminders given, no answer');
     await card.getByRole('button', { name: 'Approve disconnection' }).click();
-    await expect(page.getByText('KJ-0106').first()).toBeVisible();
+    await expect(page.locator('#main').getByText('KJ-0106').first()).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Disconnected, waiting for payment' })).toBeVisible();
     await expect(page.getByRole('row', { name: /KJ-0106/ }).first()).toBeVisible();
   });
@@ -49,7 +49,9 @@ test.describe('roles in the office', () => {
     await ups.nth(1).fill('6');
     await page.getByRole('button', { name: 'Save the tariff' }).click();
     await expect(
-      page.getByText(/Band 2: the upper limit must be a whole number of cubic metres above 20/),
+      page
+        .locator('#main')
+        .getByText(/Band 2: the upper limit must be a whole number of cubic metres above 20/),
     ).toBeVisible();
   });
 
@@ -72,6 +74,6 @@ test.describe('roles in the office', () => {
     await page.getByRole('button', { name: 'Erase name and phone' }).click();
     await page.getByRole('dialog').getByRole('button', { name: 'Erase name and phone' }).click();
     await expect(page.locator('#main').getByText('Erased.')).toBeVisible();
-    await expect(page.getByText('Erased customer').first()).toBeVisible();
+    await expect(page.locator('#main').getByText('Erased customer').first()).toBeVisible();
   });
 });
