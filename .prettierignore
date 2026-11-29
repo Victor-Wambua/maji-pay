@@ -1,0 +1,8 @@
+dist
+coverage
+node_modules
+package-lock.json
+docs/screenshots
+docs/measurements
+public/sql-wasm.wasm
+dist-pages
