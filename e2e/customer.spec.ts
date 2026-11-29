@@ -86,6 +86,6 @@ test.describe('the household', () => {
     await page.goto('/#/pay/account');
     await page.getByLabel('What you saw').fill('The tap at the gate is dripping all day');
     await page.getByRole('button', { name: 'Send the report' }).click();
-    await expect(page.getByText('Sent. The water office has it.')).toBeVisible();
+    await expect(page.locator('#main').getByText('Sent. The water office has it.')).toBeVisible();
   });
 });

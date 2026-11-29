@@ -83,7 +83,7 @@ test.describe('no third-party requests', () => {
     await customerSignIn(page);
     await page.getByLabel('What you saw').fill('<img src=x onerror=window.__pwned=1> leaking');
     await page.getByRole('button', { name: 'Send the report' }).click();
-    await expect(page.getByText('Sent. The water office has it.')).toBeVisible();
+    await expect(page.locator('#main').getByText('Sent. The water office has it.')).toBeVisible();
     await page.getByRole('button', { name: 'Sign out' }).click();
     await expect(page.getByRole('button', { name: 'Open my account' })).toBeVisible();
     await signIn(page, 'treasurer', '/office/check');
