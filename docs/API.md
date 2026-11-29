@@ -8,27 +8,27 @@ In the static demo these routes are answered inside the page; in a Node or Worke
 - Money is whole KES integers; volumes are whole cubic metres; times are UTC epoch milliseconds; dates are `YYYY-MM-DD` in Nairobi; a billing period is `YYYY-MM`.
 - Roles: **R** reader, **T** treasurer, **M** manager, **V** viewer (read only). Customer endpoints use a separate customer session.
 
-| Endpoint | Roles | What it does |
-|---|---|---|
-| `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/session` | any | PIN sign-in with lockout |
-| `GET /api/routes`, `GET /api/routes/:id/round`, `POST /api/routes/:id/submit` | R T M | The meter round |
-| `POST /api/readings`, `POST /api/readings/estimate`, `POST /api/readings/replace-meter` | R T M | Key a reading, estimate with a reason, record a meter replacement |
-| `POST /api/readings/correct`, `GET /api/review`, `POST /api/readings/:id/review` | T M | Correct with a reason; decide on flagged readings |
-| `GET /api/production`, `POST /api/production` | R T M | The source meter |
-| `POST /api/bills/run`, `GET /api/bills`, `GET /api/bills/:id` | T M (read: V) | Make and read bills |
-| `GET /api/dashboard`, `GET /api/period`, `POST /api/period/close` | T M V (close: M) | Dashboard, month close |
-| `GET /api/customers`, `GET /api/customers/:id`, `POST /api/customers` | T M | Households |
-| `GET /api/customers/:id/export`, `POST /api/customers/:id/erase`, `POST /api/customers/:id/close` | M | Privacy tools |
-| `PUT /api/tariff` | M | A new tariff (validated: no gap, no overlap) |
-| `GET /api/payments`, `POST /api/imports`, `GET /api/exceptions`, `POST /api/exceptions/:id/resolve\|park\|dismiss` | T M | Paybill statements and the exceptions queue |
-| `GET /api/adjustments`, `POST /api/adjustments`, `POST /api/adjustments/:id/decision` | T M (decide: M) | Credits and corrections; the asker cannot decide |
-| `GET /api/disputes`, `POST /api/disputes`, `POST /api/disputes/:id/resolve` | T M | Questions about a bill |
-| `GET /api/disconnections`, `POST /api/disconnections/:id/approve\|defer\|reconnect` | T M (decide: M) | The list and the decisions |
-| `GET /api/faults`, `POST /api/faults`, `POST /api/faults/:id/resolve` | R T M V (resolve: T M) | Reported problems |
-| `GET /api/audit`, `GET /api/ledger/verify` | M (ledger: T M V) | Activity log and the books |
-| `POST /api/customer/login`, `GET /api/customer/overview`, `GET /api/customer/statement` | customer | Account number and registered phone |
-| `POST /api/customer/payments`, `GET /api/customer/payments/:id`, `POST /api/customer/payments/:id/retry` | customer | Start, poll and retry a prompt |
-| `GET /api/customer/bills/:id`, `GET /api/customer/receipts/:n`, `POST /api/customer/faults`, `POST /api/customer/disputes` | customer | Own bills, receipts, reports and questions |
+| Endpoint                                                                                                                   | Roles                  | What it does                                                      |
+| -------------------------------------------------------------------------------------------------------------------------- | ---------------------- | ----------------------------------------------------------------- |
+| `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/session`                                                   | any                    | PIN sign-in with lockout                                          |
+| `GET /api/routes`, `GET /api/routes/:id/round`, `POST /api/routes/:id/submit`                                              | R T M                  | The meter round                                                   |
+| `POST /api/readings`, `POST /api/readings/estimate`, `POST /api/readings/replace-meter`                                    | R T M                  | Key a reading, estimate with a reason, record a meter replacement |
+| `POST /api/readings/correct`, `GET /api/review`, `POST /api/readings/:id/review`                                           | T M                    | Correct with a reason; decide on flagged readings                 |
+| `GET /api/production`, `POST /api/production`                                                                              | R T M                  | The source meter                                                  |
+| `POST /api/bills/run`, `GET /api/bills`, `GET /api/bills/:id`                                                              | T M (read: V)          | Make and read bills                                               |
+| `GET /api/dashboard`, `GET /api/period`, `POST /api/period/close`                                                          | T M V (close: M)       | Dashboard, month close                                            |
+| `GET /api/customers`, `GET /api/customers/:id`, `POST /api/customers`                                                      | T M                    | Households                                                        |
+| `GET /api/customers/:id/export`, `POST /api/customers/:id/erase`, `POST /api/customers/:id/close`                          | M                      | Privacy tools                                                     |
+| `PUT /api/tariff`                                                                                                          | M                      | A new tariff (validated: no gap, no overlap)                      |
+| `GET /api/payments`, `POST /api/imports`, `GET /api/exceptions`, `POST /api/exceptions/:id/resolve\|park\|dismiss`         | T M                    | Paybill statements and the exceptions queue                       |
+| `GET /api/adjustments`, `POST /api/adjustments`, `POST /api/adjustments/:id/decision`                                      | T M (decide: M)        | Credits and corrections; the asker cannot decide                  |
+| `GET /api/disputes`, `POST /api/disputes`, `POST /api/disputes/:id/resolve`                                                | T M                    | Questions about a bill                                            |
+| `GET /api/disconnections`, `POST /api/disconnections/:id/approve\|defer\|reconnect`                                        | T M (decide: M)        | The list and the decisions                                        |
+| `GET /api/faults`, `POST /api/faults`, `POST /api/faults/:id/resolve`                                                      | R T M V (resolve: T M) | Reported problems                                                 |
+| `GET /api/audit`, `GET /api/ledger/verify`                                                                                 | M (ledger: T M V)      | Activity log and the books                                        |
+| `POST /api/customer/login`, `GET /api/customer/overview`, `GET /api/customer/statement`                                    | customer               | Account number and registered phone                               |
+| `POST /api/customer/payments`, `GET /api/customer/payments/:id`, `POST /api/customer/payments/:id/retry`                   | customer               | Start, poll and retry a prompt                                    |
+| `GET /api/customer/bills/:id`, `GET /api/customer/receipts/:n`, `POST /api/customer/faults`, `POST /api/customer/disputes` | customer               | Own bills, receipts, reports and questions                        |
 
 The role table is a test (`tests/rbac.test.ts`): every route the app declares must appear in it, a role not listed must get 403,
 and a signed-out caller must get 401.
@@ -108,15 +108,9 @@ HTTP 200
         "previousValue": 705,
         "use": 36,
         "averageUse": 8,
-        "flags": [
-          "high_use"
-        ],
-        "flagText": [
-          "Use is much higher than usual. Possible leak, or a digit typed wrongly."
-        ],
-        "why": [
-          "flagged"
-        ],
+        "flags": ["high_use"],
+        "flagText": ["Use is much higher than usual. Possible leak, or a digit typed wrongly."],
+        "why": ["flagged"],
         "reason": null,
         "reviewed": false,
         "enteredBy": "Peter K.",

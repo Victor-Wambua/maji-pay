@@ -44,7 +44,11 @@ async function run(browser: Browser, width: number, scheme: 'light' | 'dark'): P
   });
   if (width === 390 && scheme === 'light') {
     // The loading state: hold the database engine back so "Setting up" can be photographed.
-    const slow = await context.newPage();
+    const slowContext = await browser.newContext({
+      baseURL: BASE,
+      viewport: { width, height: heightFor(width) },
+    });
+    const slow = await slowContext.newPage();
     await slow.route('**/*.wasm', async (route) => {
       await new Promise((r) => setTimeout(r, 2500));
       await route.continue();
@@ -52,7 +56,7 @@ async function run(browser: Browser, width: number, scheme: 'light' | 'dark'): P
     await slow.goto(`${BASE}/#/office`);
     await slow.waitForSelector('text=Setting up');
     await slow.screenshot({ path: `${STATES}/loading-${width}.png` });
-    await slow.close();
+    await slowContext.close();
     await page.goto(`${BASE}/#/pay`);
     await page.waitForSelector('#page-title');
     await context.setOffline(true);

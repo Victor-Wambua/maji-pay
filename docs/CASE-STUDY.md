@@ -46,21 +46,31 @@ members whether the scheme is solvent. (Details and personas: `docs/PRODUCT.md`.
 
 ## What went wrong, and how it was found
 
-| What | How it was found | The fix |
-|---|---|---|
-| My hand-worked tariff examples were wrong (20 m³ costs 1,480, not 1,320) | The first run of the worked-example test; the property tests passed throughout | The examples were corrected; the code was right. A property test is a better oracle than my arithmetic |
-| The sign-in form kept the previous role's username and PIN when the visitor followed a link to a different role, so "Open as treasurer" signed in as the reader | The guided-path browser test | The form is rebuilt when the role in the address changes |
-| The meter-replacement dialog showed nothing when the old meter's final reading was lower than its last one | The reader browser test | The refusal is attached to the old meter's field |
-| The reading screen put its primary button 570 px down a 360 px phone; the demo banner alone took 135 px | A test that fixes the viewport at 480 px high (a keypad open) | Collapsible banner, one-line title, compact layout (ADR-16); the keypad's Next key saves |
-| A stacked table overflowed at 200 % text on a 320 px phone | The reflow test | The label column shares width as a percentage instead of a `rem` minimum |
-| The A5 bill printed on Letter paper | The print test checks the PDF page size | A named `@page` for bills |
-| A callback "late after close" could not happen the way I had written the test | Writing the test | Closing is blocked while a prompt is waiting; the real late case is a success after a timeout (ADR-15) |
-| Lighthouse, required as a dev dependency, brings a package under a source-available licence | The licence check in CI | Recorded as a dev-only exception with the reason (ADR-13) |
-| Several browser tests raced the sign-out redirect and ended on the wrong page | Flaky-looking failures that were real races | A page that signs out now waits for the sign-in page before moving on, in the tests; the app's behaviour is unchanged |
+| What                                                                                                                                                            | How it was found                                                               | The fix                                                                                                               |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| My hand-worked tariff examples were wrong (20 m³ costs 1,480, not 1,320)                                                                                        | The first run of the worked-example test; the property tests passed throughout | The examples were corrected; the code was right. A property test is a better oracle than my arithmetic                |
+| The sign-in form kept the previous role's username and PIN when the visitor followed a link to a different role, so "Open as treasurer" signed in as the reader | The guided-path browser test                                                   | The form is rebuilt when the role in the address changes                                                              |
+| The meter-replacement dialog showed nothing when the old meter's final reading was lower than its last one                                                      | The reader browser test                                                        | The refusal is attached to the old meter's field                                                                      |
+| The reading screen put its primary button 570 px down a 360 px phone; the demo banner alone took 135 px                                                         | A test that fixes the viewport at 480 px high (a keypad open)                  | Collapsible banner, one-line title, compact layout (ADR-16); the keypad's Next key saves                              |
+| A stacked table overflowed at 200 % text on a 320 px phone                                                                                                      | The reflow test                                                                | The label column shares width as a percentage instead of a `rem` minimum                                              |
+| The A5 bill printed on Letter paper                                                                                                                             | The print test checks the PDF page size                                        | A named `@page` for bills                                                                                             |
+| A callback "late after close" could not happen the way I had written the test                                                                                   | Writing the test                                                               | Closing is blocked while a prompt is waiting; the real late case is a success after a timeout (ADR-15)                |
+| Lighthouse, required as a dev dependency, brings a package under a source-available licence                                                                     | The licence check in CI                                                        | Recorded as a dev-only exception with the reason (ADR-13)                                                             |
+| Several browser tests raced the sign-out redirect and ended on the wrong page                                                                                   | Flaky-looking failures that were real races                                    | A page that signs out now waits for the sign-in page before moving on, in the tests; the app's behaviour is unchanged |
 
 ## Results (measured)
 
-{{RESULTS}}
+- **Tests:** 315 unit and integration tests, run on `node:sqlite` and on `sql.js` (the engine the browser uses); 98.62 % line and
+  90.22 % branch coverage over the domain, server and shared code; 134 browser tests passing on Chromium, Firefox and WebKit
+  (13 skipped, each with a reason in `docs/ACCEPTANCE.md`).
+- **Accessibility:** axe found nothing at any impact over 152 scans (38 views at 320 and 1440 px, light and dark); 62 contrast
+  pairs computed, none short. Screen readers were not run.
+- **Performance (lab, 4x CPU, Slow 4G):** shell JavaScript 87 KB gzip; the landing page is 93 KB, LCP 0.9 s, CLS 0, Lighthouse 100
+  in all four categories. A page that starts the in-page database is 502 KB (SQLite WebAssembly is 328 KB of it) and scores 84 to
+  87 on Performance because of about half a second of blocking time while the database starts and seeds. Those two numbers miss the
+  standard's budgets and are recorded as such.
+- **Sample scheme:** 24 households on 3 routes, three closed months and an open one, about 25 % of the water not billed in the open
+  month when the guided path is followed (invented).
 
 ## What I would do next
 

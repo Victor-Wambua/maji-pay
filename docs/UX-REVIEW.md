@@ -9,52 +9,52 @@ Screenshots referenced here are in `docs/screenshots/` (core views at nine width
 
 ## 1. Nielsen's ten heuristics
 
-| # | Heuristic | Where it is met | Where it is not |
-|---|---|---|---|
-| 1 | Visibility of system status | Reader entry shows the use as you type (`reader-entry-flagged-390-light.png`); a saved reading is labelled "Saved, not yet submitted" until the round is submitted (`states/reader-round-partial-390.png`); a payment shows "Confirming" with four steps and never "Paid" until the gateway says so (`states/customer-confirming-390.png`); the dashboard says whether the books agree. | The in-page server takes 1 to 3 s to start on a first visit; the page says "Setting up" (`states/loading-390.png`) but shows no progress bar. |
-| 2 | Match with the real world | A bill reads like a paper bill: standing charge, "First 6 m³", "7 to 20 m³", KES, due date. Account numbers, plots and meter numbers are what is painted on the gate and the meter. No jargon on a field screen. | "Non-revenue water" is the industry term and is explained on the dashboard, but a committee member may not know it. |
-| 3 | User control and freedom | A reader can key a reading again until the round is submitted (the first stays in the history). Every dialog has Cancel and closes on Escape. "Defer" is offered next to "Approve disconnection". Reset demo restores the sample scheme. | Closing a month cannot be undone, by design; it asks for confirmation and states the consequence. |
-| 4 | Consistency and standards | One table component, one status chip (word plus shape plus colour), one button hierarchy (primary, outline, quiet, link), one form field component, one set of date and money formats. | The reader screens use larger controls than the office screens, on purpose. |
-| 5 | Error prevention | A reading below the last is refused before it is saved; a very high use is flagged while typing; Submit stays inactive and says how many meters are unread; the sandbox needs an acknowledgement every time; the one who asks for a credit cannot approve it (and the page says so); the amount over the mock gateway's cap is explained before sending. | Nothing stops a reader keying the wrong digits that happen to be plausible; the flag thresholds are guesses (assumption A4). |
-| 6 | Recognition rather than recall | The last reading and the usual use sit beside the field. An unmatched payment shows the typed text, the suggestions and why each is suggested. The sample accounts and PINs are on the sign-in page. | None found. |
-| 7 | Flexibility and efficiency | The phone keypad's "Next" key saves the reading and opens the next meter. "Pay all" and "Pay KES 1,000" fill the amount. Keyboard use works throughout (see section 7). | There is no bulk "accept all flagged"; each decision needs a note, on purpose. |
-| 8 | Aesthetic and minimalist design | One accent colour, hairline rules, tabular figures, real tables, no cards-in-a-row, no gradients, no emoji. | The dashboard is long on a phone (nine sections). |
-| 9 | Help users recognise, diagnose and recover from errors | Messages say what happened and what to do: "That is lower than the last reading (201). Check the digits. If the meter was replaced, choose Meter replaced." Each payment exception carries plain next steps (`states/office-check-1440.png`). | A gateway failure message is the gateway's own wording, passed through. |
-| 10 | Help and documentation | "Try this" is a six-step guided path; the banner says what is simulated; hints sit under the fields that need them; the case study and decisions are linked. | No in-app help for the reader beyond the screens themselves; no Kiswahili. |
+| #   | Heuristic                                              | Where it is met                                                                                                                                                                                                                                                                                                                                                                         | Where it is not                                                                                                                               |
+| --- | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Visibility of system status                            | Reader entry shows the use as you type (`reader-entry-flagged-390-light.png`); a saved reading is labelled "Saved, not yet submitted" until the round is submitted (`states/reader-round-partial-390.png`); a payment shows "Confirming" with four steps and never "Paid" until the gateway says so (`states/customer-confirming-390.png`); the dashboard says whether the books agree. | The in-page server takes 1 to 3 s to start on a first visit; the page says "Setting up" (`states/loading-390.png`) but shows no progress bar. |
+| 2   | Match with the real world                              | A bill reads like a paper bill: standing charge, "First 6 m³", "7 to 20 m³", KES, due date. Account numbers, plots and meter numbers are what is painted on the gate and the meter. No jargon on a field screen.                                                                                                                                                                        | "Non-revenue water" is the industry term and is explained on the dashboard, but a committee member may not know it.                           |
+| 3   | User control and freedom                               | A reader can key a reading again until the round is submitted (the first stays in the history). Every dialog has Cancel and closes on Escape. "Defer" is offered next to "Approve disconnection". Reset demo restores the sample scheme.                                                                                                                                                | Closing a month cannot be undone, by design; it asks for confirmation and states the consequence.                                             |
+| 4   | Consistency and standards                              | One table component, one status chip (word plus shape plus colour), one button hierarchy (primary, outline, quiet, link), one form field component, one set of date and money formats.                                                                                                                                                                                                  | The reader screens use larger controls than the office screens, on purpose.                                                                   |
+| 5   | Error prevention                                       | A reading below the last is refused before it is saved; a very high use is flagged while typing; Submit stays inactive and says how many meters are unread; the sandbox needs an acknowledgement every time; the one who asks for a credit cannot approve it (and the page says so); the amount over the mock gateway's cap is explained before sending.                                | Nothing stops a reader keying the wrong digits that happen to be plausible; the flag thresholds are guesses (assumption A4).                  |
+| 6   | Recognition rather than recall                         | The last reading and the usual use sit beside the field. An unmatched payment shows the typed text, the suggestions and why each is suggested. The sample accounts and PINs are on the sign-in page.                                                                                                                                                                                    | None found.                                                                                                                                   |
+| 7   | Flexibility and efficiency                             | The phone keypad's "Next" key saves the reading and opens the next meter. "Pay all" and "Pay KES 1,000" fill the amount. Keyboard use works throughout (see section 7).                                                                                                                                                                                                                 | There is no bulk "accept all flagged"; each decision needs a note, on purpose.                                                                |
+| 8   | Aesthetic and minimalist design                        | One accent colour, hairline rules, tabular figures, real tables, no cards-in-a-row, no gradients, no emoji.                                                                                                                                                                                                                                                                             | The dashboard is long on a phone (nine sections).                                                                                             |
+| 9   | Help users recognise, diagnose and recover from errors | Messages say what happened and what to do: "That is lower than the last reading (201). Check the digits. If the meter was replaced, choose Meter replaced." Each payment exception carries plain next steps (`states/office-check-1440.png`).                                                                                                                                           | A gateway failure message is the gateway's own wording, passed through.                                                                       |
+| 10  | Help and documentation                                 | "Try this" is a six-step guided path; the banner says what is simulated; hints sit under the fields that need them; the case study and decisions are linked.                                                                                                                                                                                                                            | No in-app help for the reader beyond the screens themselves; no Kiswahili.                                                                    |
 
 ## 2. Task success: steps counted
 
 Counted from the live screens (a tap, a typed field or a key press each count as one). Times are **hypotheses** (see
 `docs/PRODUCT.md` section 7) and were not measured with people.
 
-| Flow | Steps | Hypothesis |
-|---|---|---|
-| Reader keys the first reading of a round | 4 (open route, open meter, type, Save and next) | 20 s including finding the meter |
-| Reader keys each later reading | 2 (type, Next key) | under 10 s each (assumption A1) |
-| Reader hands in a route of 8 | 19 in all (4 + 7 x 2 + Submit) | 3 minutes |
-| Treasurer decides flagged readings and makes the bills | 2 per decision (a note, Accept) + 1 (Make the bills) | 15 minutes for 200 connections |
-| Household pays a bill by prompt | 5 (account, phone, Open my account, Send the prompt, open receipt) | 1 minute plus the PIN |
-| Treasurer imports a statement and fixes a wrong account number | 5 (Payments, load, Import, To check, apply a suggestion) | 3 minutes |
-| Manager approves a disconnection | 3 (open, note, Approve) | 1 minute |
-| Manager closes the month | 3 (open, Close, confirm) | 1 minute |
+| Flow                                                           | Steps                                                              | Hypothesis                       |
+| -------------------------------------------------------------- | ------------------------------------------------------------------ | -------------------------------- |
+| Reader keys the first reading of a round                       | 4 (open route, open meter, type, Save and next)                    | 20 s including finding the meter |
+| Reader keys each later reading                                 | 2 (type, Next key)                                                 | under 10 s each (assumption A1)  |
+| Reader hands in a route of 8                                   | 19 in all (4 + 7 x 2 + Submit)                                     | 3 minutes                        |
+| Treasurer decides flagged readings and makes the bills         | 2 per decision (a note, Accept) + 1 (Make the bills)               | 15 minutes for 200 connections   |
+| Household pays a bill by prompt                                | 5 (account, phone, Open my account, Send the prompt, open receipt) | 1 minute plus the PIN            |
+| Treasurer imports a statement and fixes a wrong account number | 5 (Payments, load, Import, To check, apply a suggestion)           | 3 minutes                        |
+| Manager approves a disconnection                               | 3 (open, note, Approve)                                            | 1 minute                         |
+| Manager closes the month                                       | 3 (open, Close, confirm)                                           | 1 minute                         |
 
 ## 3. States
 
 Every state is designed. Where the screenshot is in the matrix it exists at nine widths in both colour schemes.
 
-| State | Screenshot |
-|---|---|
-| First use | `home-390-light.png`, `states/guide-390.png` |
-| Empty | `reader-round-empty-390-light.png`, `states/office-customers-empty-390.png` |
-| Loading | `states/loading-390.png` |
-| Error | `states/customer-signin-errors-390.png`, `states/reader-entry-error-390.png` |
-| Offline | `states/offline-banner-390.png` |
-| Success | `customer-paid-390-light.png`, `states/office-readings-billed-390.png` |
-| Partial | `states/reader-round-partial-390.png` (1 of 8 read) |
-| Very many items | `states/office-customers-390.png` (24 accounts), `states/office-bills-390.png` |
-| Zero results | `states/office-customers-empty-390.png` |
-| Session expiry | `states/signin-session-ended-390.png` |
-| Long text | Not photographed separately: every cell wraps (`overflow-wrap: anywhere`), a 300-character fault description is accepted, and `e2e/responsive.spec.ts` checks no sideways scroll with text at 200 % |
+| State           | Screenshot                                                                                                                                                                                          |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| First use       | `home-390-light.png`, `states/guide-390.png`                                                                                                                                                        |
+| Empty           | `reader-round-empty-390-light.png`, `states/office-customers-empty-390.png`                                                                                                                         |
+| Loading         | `states/loading-390.png`                                                                                                                                                                            |
+| Error           | `states/customer-signin-errors-390.png`, `states/reader-entry-error-390.png`                                                                                                                        |
+| Offline         | `states/offline-banner-390.png`                                                                                                                                                                     |
+| Success         | `customer-paid-390-light.png`, `states/office-readings-billed-390.png`                                                                                                                              |
+| Partial         | `states/reader-round-partial-390.png` (1 of 8 read)                                                                                                                                                 |
+| Very many items | `states/office-customers-390.png` (24 accounts), `states/office-bills-390.png`                                                                                                                      |
+| Zero results    | `states/office-customers-empty-390.png`                                                                                                                                                             |
+| Session expiry  | `states/signin-session-ended-390.png`                                                                                                                                                               |
+| Long text       | Not photographed separately: every cell wraps (`overflow-wrap: anywhere`), a 300-character fault description is accepted, and `e2e/responsive.spec.ts` checks no sideways scroll with text at 200 % |
 
 ## 4. Content design and forms
 

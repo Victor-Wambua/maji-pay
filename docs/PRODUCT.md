@@ -26,12 +26,12 @@ cannot tell the members whether the scheme is solvent.
 
 ## 2. Users and context
 
-| Persona | Device and connection | Language | Situation |
-|---|---|---|---|
-| **Meter reader** | Cheap Android phone, one hand, often with no signal on the route, sun glare | English and Kiswahili | Walks a fixed route, a few dozen meters, reading by torchlight or in the heat. Wants speed and no data entry mistakes. |
-| **Treasurer or scheme manager** | A shared laptop in a small office, patchy power | English and Kiswahili | Reviews readings, runs the bill, matches payments, approves disconnections. |
-| **Household customer** | Phone, low data, shared handset | Kiswahili first | Wants to know what is owed, pay by prompt on their own phone, get a receipt. |
-| **Committee chair** | Phone | English and Kiswahili | Wants one page each month: billed, collected, water lost, trouble spots. |
+| Persona                         | Device and connection                                                       | Language              | Situation                                                                                                              |
+| ------------------------------- | --------------------------------------------------------------------------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| **Meter reader**                | Cheap Android phone, one hand, often with no signal on the route, sun glare | English and Kiswahili | Walks a fixed route, a few dozen meters, reading by torchlight or in the heat. Wants speed and no data entry mistakes. |
+| **Treasurer or scheme manager** | A shared laptop in a small office, patchy power                             | English and Kiswahili | Reviews readings, runs the bill, matches payments, approves disconnections.                                            |
+| **Household customer**          | Phone, low data, shared handset                                             | Kiswahili first       | Wants to know what is owed, pay by prompt on their own phone, get a receipt.                                           |
+| **Committee chair**             | Phone                                                                       | English and Kiswahili | Wants one page each month: billed, collected, water lost, trouble spots.                                               |
 
 Kenyan context the product is built around: M-Pesa is the way people pay (paybill with an account number, or a
 prompt on the payer's own phone); phones are shared and numbers change; power and signal fail; households pay in
@@ -53,22 +53,22 @@ Each has a happy path and the failure paths that matter. The full table of failu
 
 1. **Set up** a scheme: zones, routes (a route is an ordered list of meters, never a GPS track), a tariff (standing
    charge, tiered rates), grace days, reconnection fee, customers with a connection, a meter and an account number.
-   *Fails:* a tariff with a gap or an overlap between bands is refused with the band that is wrong.
+   _Fails:_ a tariff with a gap or an overlap between bands is refused with the band that is wrong.
 2. **Meter round (reader).** Pick a route, key each reading on a numeric keypad, see the previous reading and the
-   use live, submit the round. Works with no network after the first load. *Fails:* a reading lower than the last
+   use live, submit the round. Works with no network after the first load. _Fails:_ a reading lower than the last
    is refused (the only way down is a recorded meter replacement); a second reading for the same month asks for a
    correction with a reason; a very high use is flagged; a meter that cannot be read is recorded with a reason
    and estimated.
 3. **Bill run (treasurer).** Review flagged readings, approve, generate one bill per connection: standing charge,
-   tiered use, balance brought forward. Printable. *Fails:* the run is refused while a flag is unreviewed or a
+   tiered use, balance brought forward. Printable. _Fails:_ the run is refused while a flag is unreviewed or a
    route is unsubmitted; a bill is never edited afterwards.
 4. **Customer pays by prompt.** Account number and registered phone, see the bill and balance, pick an amount, get
-   a prompt on their own phone, see "confirming" then a receipt. *Fails:* gateway unreachable (nothing sent, safe
+   a prompt on their own phone, see "confirming" then a receipt. _Fails:_ gateway unreachable (nothing sent, safe
    to retry), prompt declined or timed out, amount above the gateway cap, a success the gateway cannot confirm
    (goes to a person).
 5. **Paybill statement import (treasurer).** Paste or load a statement CSV; payments are matched by account
    number; a wrong number gets suggestions a person must choose from; unmatched money waits in a queue.
-   *Fails:* same receipt imported twice (ignored), unreadable rows (listed with a reason, never dropped).
+   _Fails:_ same receipt imported twice (ignored), unreadable rows (listed with a reason, never dropped).
 6. **Disconnection and reconnection (manager).** A list of customers past grace with an arrears threshold, for the
    manager to approve or defer. A later payment puts the customer in a reconnection queue; a person reconnects.
 7. **Dashboard.** Billed, collected, collection rate, arrears ageing, top consumers, **non-revenue water**,
@@ -97,14 +97,14 @@ Explicit non-goals, and why:
 
 ## 6. Assumptions and risks (all unvalidated)
 
-| # | Assumption | How I would check it with real people |
-|---|---|---|
-| A1 | A reader can key a reading in under 10 seconds on a 360 px phone with one hand. | Time ten readers on a real route, three routes, record median and worst case. |
-| A2 | Whole cubic metres are enough resolution for billing. | Ask three schemes what their notebooks record; compare a month of bills at m³ and at 0.1 m³. |
-| A3 | Customers will accept a prompt on their own phone with an account number plus registered phone as the key. | Test the sign-in step with ten households; watch for who does not know which phone is registered. |
-| A4 | A treasurer prefers to review only flagged readings, not every one. | Shadow a bill run; count how many flags are real errors. The flag thresholds are guesses. |
-| A5 | Committees will use a non-revenue-water figure once they can see it. | Show it to one committee for three months; ask whether any decision changed. |
-| A6 | The sample tariff shape (standing charge plus three bands) matches what small schemes use. | Collect the tariff sheets of five schemes. |
+| #   | Assumption                                                                                                 | How I would check it with real people                                                             |
+| --- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| A1  | A reader can key a reading in under 10 seconds on a 360 px phone with one hand.                            | Time ten readers on a real route, three routes, record median and worst case.                     |
+| A2  | Whole cubic metres are enough resolution for billing.                                                      | Ask three schemes what their notebooks record; compare a month of bills at m³ and at 0.1 m³.      |
+| A3  | Customers will accept a prompt on their own phone with an account number plus registered phone as the key. | Test the sign-in step with ten households; watch for who does not know which phone is registered. |
+| A4  | A treasurer prefers to review only flagged readings, not every one.                                        | Shadow a bill run; count how many flags are real errors. The flag thresholds are guesses.         |
+| A5  | Committees will use a non-revenue-water figure once they can see it.                                       | Show it to one committee for three months; ask whether any decision changed.                      |
+| A6  | The sample tariff shape (standing charge plus three bands) matches what small schemes use.                 | Collect the tariff sheets of five schemes.                                                        |
 
 Risks: a wrong bill harms a household (so bills are immutable and correctable only by an adjustment a second
 person approves); a disconnection is a serious act (so it needs a manager, excludes open disputes and lets the

@@ -34,7 +34,7 @@ const social = `<!doctype html><meta charset="utf-8"><body style="margin:0;width
     <tr style="border-top:1px solid #c9d4d8"><td style="padding:14px 0">First 6 m&sup3; at 40</td><td>6</td><td style="text-align:right">240</td></tr>
     <tr style="border-top:1px solid #c9d4d8"><td style="padding:14px 0">7 to 20 m&sup3; at 80</td><td>3</td><td style="text-align:right">240</td></tr>
   </table>
-  <div style="margin-top:16px;border-top:2px solid #14191c;padding-top:12px;display:flex;justify-content:space-between;font-size:19px"><span>Water not billed this month</span><span style="font-weight:700;color:${BLUE}">28.9 %</span></div>
+  <div style="margin-top:16px;border-top:2px solid #14191c;padding-top:12px;display:flex;justify-content:space-between;font-size:19px"><span>Water not billed this month</span><span style="font-weight:700;color:${BLUE}">25.0 %</span></div>
 </div></body>`;
 
 const browser = await chromium.launch(launchOptions);

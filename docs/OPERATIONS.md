@@ -5,13 +5,13 @@ cloud resource was created, no secret was set, and no other project's repository
 
 ## What was created or changed outside the repository's files
 
-| What | Where | When | How to undo |
-|---|---|---|---|
-| The repository `Victor-Wambua/maji-pay` | GitHub | before this build (created by the lead, empty) | Not touched by this build beyond pushing to it |
-| Repository description, homepage (the live demo) and 10 topics | GitHub repository settings | 2026-11-29 | `gh repo edit Victor-Wambua/maji-pay --description "" --homepage ""` and `--remove-topic` for each topic |
-| GitHub Pages, build type "workflow" | GitHub repository settings | 2026-11-29 | `gh api -X DELETE repos/Victor-Wambua/maji-pay/pages` (or Settings, Pages, Unpublish) |
-| Release `v0.1.0` and the tag | GitHub | 2026-11-29 | `gh release delete v0.1.0 --cleanup-tag` |
-| Dependabot configuration | GitHub reads `.github/dependabot.yml` | 2026-11-29 | Delete the file |
+| What                                                           | Where                                 | When                                           | How to undo                                                                                              |
+| -------------------------------------------------------------- | ------------------------------------- | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| The repository `Victor-Wambua/maji-pay`                        | GitHub                                | before this build (created by the lead, empty) | Not touched by this build beyond pushing to it                                                           |
+| Repository description, homepage (the live demo) and 10 topics | GitHub repository settings            | 2026-11-29                                     | `gh repo edit Victor-Wambua/maji-pay --description "" --homepage ""` and `--remove-topic` for each topic |
+| GitHub Pages, build type "workflow"                            | GitHub repository settings            | 2026-11-29                                     | `gh api -X DELETE repos/Victor-Wambua/maji-pay/pages` (or Settings, Pages, Unpublish)                    |
+| Release `v0.1.0` and the tag                                   | GitHub                                | 2026-11-29                                     | `gh release delete v0.1.0 --cleanup-tag`                                                                 |
+| Dependabot configuration                                       | GitHub reads `.github/dependabot.yml` | 2026-11-29                                     | Delete the file                                                                                          |
 
 Steps the builder could not do and the owner or lead must:
 
