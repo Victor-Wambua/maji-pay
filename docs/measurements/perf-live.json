@@ -1,0 +1,44 @@
+{
+  "base": "https://victor-wambua.github.io/maji-pay",
+  "profile": "mobile 412x823, CPU 4x, Slow 4G (1.6 Mbit/s, 150 ms), cache disabled",
+  "out": {
+    "landing": {
+      "runs": 3,
+      "totalGz": 95497,
+      "jsGz": 89191,
+      "shellJsGz": 89191,
+      "wasmGz": 0,
+      "requests": 4,
+      "hosts": [
+        "victor-wambua.github.io"
+      ],
+      "lcp": 1024,
+      "cls": 0,
+      "ready": 1030,
+      "signedIn": 0,
+      "inp": 0,
+      "marks": {}
+    },
+    "office": {
+      "runs": 3,
+      "totalGz": 514106,
+      "jsGz": 171146,
+      "shellJsGz": 89191,
+      "wasmGz": 336401,
+      "requests": 14,
+      "hosts": [
+        "victor-wambua.github.io"
+      ],
+      "lcp": 1028,
+      "cls": 0.019,
+      "ready": 1040,
+      "signedIn": 5101,
+      "inp": 48,
+      "marks": {
+        "maji:start": 1597,
+        "maji:engine-ready": 3389,
+        "maji:seeded": 4428
+      }
+    }
+  }
+}

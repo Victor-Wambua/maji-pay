@@ -1,0 +1,90 @@
+{
+  "base": "https://victor-wambua.github.io/maji-pay",
+  "lighthouse": "13.6.0",
+  "summary": [
+    {
+      "name": "Landing page",
+      "url": "https://victor-wambua.github.io/maji-pay/",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "1.4 s",
+      "cls": "0",
+      "tbt": "0 ms",
+      "bytes": "Total size was 99 KiB",
+      "auditsBelow90": [
+        "unused-javascript (0)",
+        "cache-insight (0)",
+        "network-dependency-tree-insight (0)",
+        "render-blocking-insight (0.5)"
+      ]
+    },
+    {
+      "name": "Guided path",
+      "url": "https://victor-wambua.github.io/maji-pay/#/guide",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "1.2 s",
+      "cls": "0",
+      "tbt": "30 ms",
+      "bytes": "Total size was 99 KiB",
+      "auditsBelow90": [
+        "unused-javascript (0)",
+        "cache-insight (0)",
+        "network-dependency-tree-insight (0)",
+        "render-blocking-insight (0.5)"
+      ]
+    },
+    {
+      "name": "Customer sign-in (loads the database engine)",
+      "url": "https://victor-wambua.github.io/maji-pay/#/pay",
+      "performance": 85,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "1.6 s",
+      "cls": "0",
+      "tbt": "590 ms",
+      "bytes": "Total size was 514 KiB",
+      "auditsBelow90": [
+        "total-blocking-time (0.51)",
+        "max-potential-fid (0.01)",
+        "interactive (0.66)",
+        "mainthread-work-breakdown (0)",
+        "bootup-time (0)",
+        "valid-source-maps (0)",
+        "unused-javascript (0)",
+        "cache-insight (0)",
+        "network-dependency-tree-insight (0)",
+        "render-blocking-insight (0.5)"
+      ]
+    },
+    {
+      "name": "Staff sign-in (loads the database engine)",
+      "url": "https://victor-wambua.github.io/maji-pay/#/signin?role=treasurer",
+      "performance": 87,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "1.2 s",
+      "cls": "0",
+      "tbt": "530 ms",
+      "bytes": "Total size was 506 KiB",
+      "auditsBelow90": [
+        "total-blocking-time (0.56)",
+        "max-potential-fid (0.01)",
+        "interactive (0.69)",
+        "mainthread-work-breakdown (0)",
+        "bootup-time (0)",
+        "valid-source-maps (0)",
+        "unused-javascript (0)",
+        "cache-insight (0)",
+        "network-dependency-tree-insight (0)",
+        "render-blocking-insight (0.5)"
+      ]
+    }
+  ]
+}
