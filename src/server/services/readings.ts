@@ -842,7 +842,7 @@ export interface ReviewQueue {
   period: string;
   items: ReviewItem[];
   openCount: number;
-  missing: { connectionId: number; accountNo: string; routeName: string }[];
+  missing: { connectionId: number; meterId: number; accountNo: string; routeName: string }[];
   routes: { id: number; name: string; submitted: boolean; done: number; total: number }[];
   billed: boolean;
   ready: boolean;
@@ -920,8 +920,14 @@ export function reviewQueue(ctx: Ctx, actor: Actor): ReviewQueue {
        WHERE c.status = 'active' ORDER BY ro.id, c.route_seq`,
     )
     .filter((c) => !isDisconnected(ctx, c.id))
-    .filter((c) => !effectiveReading(ctx, currentMeter(ctx, c.id).id, period))
-    .map((c) => ({ connectionId: c.id, accountNo: c.account_no, routeName: c.route_name }));
+    .map((c) => ({ c, meterId: currentMeter(ctx, c.id).id }))
+    .filter(({ meterId }) => !effectiveReading(ctx, meterId, period))
+    .map(({ c, meterId }) => ({
+      connectionId: c.id,
+      meterId,
+      accountNo: c.account_no,
+      routeName: c.route_name,
+    }));
   const openCount = items.filter((i) => !i.reviewed).length;
   const billed = ctx.db.one('SELECT 1 FROM bill_runs WHERE period = ?', period) !== undefined;
   return {

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en-KE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f2f5f6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101518" media="(prefers-color-scheme: dark)" />
+    <meta
+      name="description"
+      content="A community water scheme turns monthly meter readings into bills, collects them by M-Pesa prompt, and shows how much water was produced against how much was billed. A demonstration with sample data."
+    />
+    <title>Maji Pay: community water billing from meter to M-Pesa</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main" id="skip-link">Skip to the main content</a>
+    <div id="root">
+      <p id="boot" class="boot" role="status">Maji Pay is starting. It needs JavaScript and WebAssembly.</p>
+    </div>
+    <noscript><p class="boot">Maji Pay needs JavaScript. Please turn it on and reload.</p></noscript>
+    <script type="module" src="/src/web/main.tsx"></script>
+  </body>
+</html>

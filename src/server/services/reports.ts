@@ -302,3 +302,19 @@ export function reminderDrafts(ctx: Ctx, actor: Actor): Reminder[] {
   }
   return out;
 }
+
+/** The two numbers the menu shows: things waiting for a person, and accounts on the disconnection list. */
+export function menuCounts(ctx: Ctx, actor: Actor): { toCheck: number; onList: number } {
+  requireStaff(actor, OFFICE);
+  return {
+    toCheck:
+      count(ctx, `SELECT COUNT(*) AS n FROM exceptions WHERE status = 'open'`) +
+      count(
+        ctx,
+        `SELECT COUNT(*) AS n FROM adjustments WHERE status = 'requested' AND kind <> 'reconnection_fee'`,
+      ) +
+      count(ctx, `SELECT COUNT(*) AS n FROM disputes WHERE status = 'open'`) +
+      count(ctx, `SELECT COUNT(*) AS n FROM faults WHERE status = 'open'`),
+    onList: disconnectionCount(ctx, actor),
+  };
+}

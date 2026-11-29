@@ -34,6 +34,7 @@ const MATRIX: [string, string, Role[], unknown?][] = [
   ['GET', '/api/bills', OFFICE],
   ['GET', '/api/bills/1', SEE],
   ['GET', '/api/dashboard', SEE],
+  ['GET', '/api/counts', OFFICE],
   ['GET', '/api/structure', SEE],
   ['GET', '/api/tariff-words', SEE],
   ['GET', '/api/customers', OFFICE],

@@ -5,15 +5,7 @@ import { addDays } from '../../shared/time.ts';
 import { audit } from '../audit.ts';
 import { OFFICE, requireStaff, type Actor, type Ctx } from '../context.ts';
 import { post } from '../journal.ts';
-import {
-  balanceOf,
-  cleanText,
-  openPeriod,
-  requireConnection,
-  tariffFor,
-  today,
-  whole,
-} from '../queries.ts';
+import { balanceOf, cleanText, openPeriod, requireConnection, tariffFor, today, whole } from '../queries.ts';
 import { accountAgeing } from './accounts.ts';
 
 export interface Candidate {

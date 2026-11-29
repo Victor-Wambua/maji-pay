@@ -293,6 +293,7 @@ export function createApp(opts: AppOptions): Hono<AppEnv> {
     c.json({ data: billing.getBill(ctx, A(c), int(c.req.param('id'))) }),
   );
   app.get('/api/dashboard', staff, (c) => c.json({ data: reports.dashboard(ctx, A(c), period(c)) }));
+  app.get('/api/counts', staff, (c) => c.json({ data: reports.menuCounts(ctx, A(c)) }));
   app.get('/api/structure', staff, (c) => c.json({ data: setup.listStructure(ctx, A(c)) }));
   app.get('/api/tariff-words', staff, (c) => c.json({ data: reports.tariffWords(ctx, A(c)) }));
   app.get('/api/customers', staff, (c) => {
