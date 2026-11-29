@@ -1100,3 +1100,11 @@ a.meter-row:hover {
   padding-block: var(--s-2);
   border-block: var(--rule-w) solid var(--ink);
 }
+
+.banner .btn.link {
+  min-height: var(--target);
+  padding-inline: var(--s-2);
+}
+.banner-more {
+  flex-basis: 100%;
+}

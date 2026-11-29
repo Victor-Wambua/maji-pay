@@ -454,7 +454,7 @@ function PayPanel({ owed, onChanged }: { owed: number; onChanged: () => void }) 
   return (
     <section className="section stack" aria-labelledby="h-pay">
       <h2 id="h-pay">{S.customer.payHead}</h2>
-      <form ref={formRef} className="stack" onSubmit={(e) => void submit(e)} noValidate>
+      <form ref={formRef} className="stack narrow" onSubmit={(e) => void submit(e)} noValidate>
         <FormError message={form} />
         <fieldset>
           <legend>{S.customer.method}</legend>

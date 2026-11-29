@@ -38,7 +38,6 @@ async function run(browser: Browser, width: number, scheme: 'light' | 'dark'): P
   await new FakeGateways().install(context, BASE);
   const page: Page = await context.newPage();
   await tour(page, async (name) => {
-    await page.waitForTimeout(200);
     if (CORE.has(name)) await page.screenshot({ path: `${OUT}/${name}-${width}-${scheme}.png` });
     else if ((width === 390 || width === 1440) && scheme === 'light')
       await page.screenshot({ path: `${STATES}/${name}-${width}.png` });

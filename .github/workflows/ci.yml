@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Format, lint, types, tests, build (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - name: Unit and integration tests on node:sqlite
+        run: npm test
+      - name: The same suite on sql.js (the engine the browser runs)
+        run: npm run test:sqljs
+      - name: Coverage thresholds (90 % lines and branches)
+        if: matrix.node == 22
+        run: npm run coverage
+      - run: npm run build
+
+  browsers:
+    name: Browser tests (Chromium, Firefox, WebKit), accessibility, contrast
+    runs-on: ubuntu-latest
+    needs: check
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run build
+      - name: Browser tests on all three engines (the live gateway hosts are blocked and faked)
+        run: npx playwright test
+        env:
+          MAJI_ALL_ENGINES: '1'
+      - name: axe on every view at 320 and 1440 px, light and dark
+        run: npm run axe
+      - name: Contrast, computed
+        run: npm run contrast
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            playwright-report
+            test-results
+          retention-days: 7
+
+  hygiene:
+    name: Dependency audit, licences, secret scan, links, deploy dry run
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Known vulnerabilities (all dependencies, moderate and above)
+        run: npm audit --audit-level=moderate
+      - name: Licences are permissive
+        run: npm run licenses
+      - name: Secret scan
+        run: npm run secret-scan
+      - name: Relative links in the Markdown resolve
+        run: npm run links
+      - name: Deploy dry run (builds for /maji-pay/ and checks every file answers 200 from there)
+        run: npm run dry-run

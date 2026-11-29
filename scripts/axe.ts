@@ -21,8 +21,6 @@ const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 const rows: Row[] = [];
 
 async function scan(page: Page, view: string, width: number, scheme: string): Promise<void> {
-  await page.waitForSelector('#page-title');
-  await page.waitForTimeout(300);
   const r = await new AxeBuilder({ page }).withTags(TAGS).analyze();
   rows.push({
     view,

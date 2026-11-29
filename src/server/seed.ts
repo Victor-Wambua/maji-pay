@@ -382,7 +382,8 @@ export async function seedDemo(ctx: Ctx, clock: TimeControl): Promise<void> {
       recordReading(ctx, reader, { meterId: line.meterId, value: h.cum });
     }
   }
-  sourceMeter += Math.round(producedM * 1.41);
+  // Allow for the one very high reading the guided path adds, so the figure lands near 30 % when it is followed.
+  sourceMeter += Math.round((producedM + 50) * 1.41);
   recordProduction(ctx, reader, { value: sourceMeter });
   for (const r of [1, 2]) submitRound(ctx, reader, r + 1);
 

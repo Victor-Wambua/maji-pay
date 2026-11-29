@@ -43,8 +43,10 @@ async function call(
   });
   const set = res.headers.get('x-maji-set-cookie');
   if (set)
-    for (const c of JSON.parse(`[${set}]`) as { name: string; value: string; maxAge: number }[])
-      c.maxAge === 0 ? jar.delete(c.name) : jar.set(c.name, c.value);
+    for (const c of JSON.parse(`[${set}]`) as { name: string; value: string; maxAge: number }[]) {
+      if (c.maxAge === 0) jar.delete(c.name);
+      else jar.set(c.name, c.value);
+    }
   const text = await res.text();
   return { status: res.status, json: text ? JSON.parse(text) : null };
 }

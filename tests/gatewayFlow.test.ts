@@ -3,11 +3,7 @@ import { describe, test } from 'node:test';
 import { AppError } from '../src/shared/errors.ts';
 import { balanceOf } from '../src/server/queries.ts';
 import { ledgerIsSound, verifyLedger } from '../src/server/journal.ts';
-import {
-  getRequest,
-  refreshRequest,
-  startPayment,
-} from '../src/server/services/customer.ts';
+import { getRequest, refreshRequest, startPayment } from '../src/server/services/customer.ts';
 import { importStatement, listExceptions } from '../src/server/services/imports.ts';
 import { billMonth, closeMonth, customerActor, fixture, type Fixture } from './helpers.ts';
 

@@ -45,16 +45,24 @@ export function BillSheet({ bill, scheme }: { bill: BillView; scheme: string }) 
       </dl>
       <Table caption={S.bill.heading}>
         <THead>
-          <Th>{S.statement.detail}</Th>
+          <Th>{S.bill.item}</Th>
+          <Th num>{S.bill.used}</Th>
+          <Th num>{S.bill.rate}</Th>
           <Th num>KES</Th>
         </THead>
         <TBody>
           {bill.lines.map((l) => (
             <Tr key={`${l.kind}-${l.seq}`}>
-              <Td label={S.statement.detail}>
+              <Td label={S.bill.item}>
                 {l.kind === 'standing'
                   ? S.bill.standing
-                  : `${S.bill.lineBand(bandLabel({ seq: l.seq, fromM3: l.fromM3 ?? 1, toM3: l.toM3 }), kes(l.rate))}: ${num(l.m3)} m³`}
+                  : bandLabel({ seq: l.seq, fromM3: l.fromM3 ?? 1, toM3: l.toM3 })}
+              </Td>
+              <Td label={S.bill.used} num>
+                {l.kind === 'standing' ? '' : num(l.m3)}
+              </Td>
+              <Td label={S.bill.rate} num>
+                {l.kind === 'standing' ? '' : num(l.rate)}
               </Td>
               <Td label="KES" num>
                 {num(l.amount)}
@@ -62,8 +70,14 @@ export function BillSheet({ bill, scheme }: { bill: BillView; scheme: string }) 
             </Tr>
           ))}
           <Tr>
-            <Td label={S.statement.detail}>
+            <Td label={S.bill.item}>
               <strong>{S.bill.thisMonth}</strong>
+            </Td>
+            <Td label={S.bill.used} num>
+              <strong>{num(bill.useM3)}</strong>
+            </Td>
+            <Td label={S.bill.rate} num>
+              {''}
             </Td>
             <Td label="KES" num>
               <strong>{num(bill.total)}</strong>
@@ -71,7 +85,13 @@ export function BillSheet({ bill, scheme }: { bill: BillView; scheme: string }) 
           </Tr>
           {forward !== 0 && (
             <Tr>
-              <Td label={S.statement.detail}>{forward > 0 ? S.bill.forward : S.bill.forwardCredit}</Td>
+              <Td label={S.bill.item}>{forward > 0 ? S.bill.forward : S.bill.forwardCredit}</Td>
+              <Td label={S.bill.used} num>
+                {''}
+              </Td>
+              <Td label={S.bill.rate} num>
+                {''}
+              </Td>
               <Td label="KES" num>
                 {forward > 0 ? num(forward) : `−${num(-forward)}`}
               </Td>

@@ -19,12 +19,7 @@ import { seedDemo } from '../src/server/seed.ts';
 import { createUser } from '../src/server/services/auth.ts';
 import { runBills } from '../src/server/services/billing.ts';
 import { closePeriod } from '../src/server/services/periods.ts';
-import {
-  recordReading,
-  reviewQueue,
-  reviewReading,
-  submitRound,
-} from '../src/server/services/readings.ts';
+import { recordReading, reviewQueue, reviewReading, submitRound } from '../src/server/services/readings.ts';
 import * as setup from '../src/server/services/setup.ts';
 import { ManualClock } from '../src/shared/time.ts';
 

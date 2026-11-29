@@ -15,6 +15,7 @@ export function Banner({
   saved: 'saved' | 'unsaved' | 'unavailable';
 }) {
   const [confirm, setConfirm] = useState(false);
+  const [more, setMore] = useState(false);
   const [online, setOnline] = useState(() => navigator.onLine);
   useEffect(() => {
     const on = () => setOnline(true);
@@ -29,7 +30,23 @@ export function Banner({
   return (
     <>
       <div className="banner" role="region" aria-label="About this demo">
-        <p>{S.banner.text}</p>
+        <p>
+          {S.banner.short}{' '}
+          <button
+            type="button"
+            className="btn link"
+            aria-expanded={more}
+            aria-controls="banner-more"
+            onClick={() => setMore(!more)}
+          >
+            {more ? S.banner.less : S.banner.more}
+          </button>
+        </p>
+        {more && (
+          <p id="banner-more" className="banner-more">
+            {S.banner.text}
+          </p>
+        )}
         <div className="row">
           <Link to="/guide">{S.banner.guide}</Link>
           <button type="button" className="btn quiet" onClick={() => setConfirm(true)}>

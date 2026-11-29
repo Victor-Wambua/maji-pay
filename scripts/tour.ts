@@ -9,13 +9,24 @@ import { BASE } from './serve.ts';
 
 export type Visit = (name: string) => Promise<void>;
 
+/** Waits for the page heading and for any "Loading" line to go, so a scan or a photograph shows content, not a spinner. */
+export async function settle(page: Page): Promise<void> {
+  await page.waitForSelector('#page-title');
+  await page.waitForFunction(() => !document.querySelector('[role="status"] .spinner'));
+  await page.waitForTimeout(250);
+}
+
 async function go(page: Page, hash: string): Promise<void> {
   await page.goto(`${BASE}/#${hash}`);
   await page.waitForSelector('#page-title');
   await page.waitForTimeout(250);
 }
 
-export async function tour(page: Page, view: Visit): Promise<void> {
+export async function tour(page: Page, visit: Visit): Promise<void> {
+  const view: Visit = async (name) => {
+    await settle(page);
+    await visit(name);
+  };
   // ---- public -----------------------------------------------------------------------------------------------
   for (const [name, hash] of [
     ['home', '/'],
