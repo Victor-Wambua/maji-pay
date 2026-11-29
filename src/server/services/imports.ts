@@ -61,7 +61,7 @@ export function importStatement(
   const filename =
     input.filename
       .trim()
-      .replace(/[\u0000-\u001f]/g, ' ')
+      .replace(/\p{Cc}/gu, ' ')
       .slice(0, 80) || 'statement.csv';
 
   return ctx.db.tx(() => {

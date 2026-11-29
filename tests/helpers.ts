@@ -23,7 +23,6 @@ import {
   recordReading,
   reviewQueue,
   reviewReading,
-  roundView,
   submitRound,
 } from '../src/server/services/readings.ts';
 import * as setup from '../src/server/services/setup.ts';
@@ -166,6 +165,7 @@ export async function fixture(opts: { cfg?: Partial<Config> } = {}): Promise<Fix
     db,
     clock,
     cfg: { ...TEST_CFG, ...opts.cfg },
+    cookieMode: 'bridge',
     gateways: { gateway_mock: mock, gateway_sandbox: sandbox, simulator: createSimulator(clock) },
   });
   ensureSchema(db);
@@ -238,6 +238,7 @@ export async function seeded(): Promise<Fixture> {
     db,
     clock,
     cfg: TEST_CFG,
+    cookieMode: 'bridge',
     gateways: { gateway_mock: mock, gateway_sandbox: sandbox, simulator: createSimulator(clock) },
   });
   await seedDemo(ctx, clock);
@@ -382,3 +383,27 @@ export class Client {
     return r;
   }
 }
+
+/** Puts money on an account the way a statement row or a confirmed prompt would. */
+export function payAccount(
+  f: Fixture,
+  account: string | null,
+  amount: number,
+  extra: Partial<Parameters<typeof recordPaymentImpl>[2]> = {},
+) {
+  return recordPaymentImpl(f.ctx, f.treasurer, {
+    channel: 'paybill',
+    provider: 'statement',
+    amount,
+    externalId: null,
+    mpesaReceipt: receiptNo(),
+    payerMasked: '2547****111',
+    accountRef: account,
+    connectionId: account === null ? null : (f.conn[account] as number),
+    requestId: null,
+    importId: null,
+    receivedAt: f.clock.now(),
+    ...extra,
+  });
+}
+import { recordPayment as recordPaymentImpl } from '../src/server/services/payments.ts';

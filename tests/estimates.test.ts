@@ -3,7 +3,7 @@ import { describe, test } from 'node:test';
 import { AppError } from '../src/shared/errors.ts';
 import { runBills } from '../src/server/services/billing.ts';
 import { recordEstimate, recordReading, reviewQueue, submitRound } from '../src/server/services/readings.ts';
-import { billMonth, billOf, closeMonth, fixture, readMonth, reviewAll } from './helpers.ts';
+import { billMonth, billOf, closeMonth, fixture, reviewAll } from './helpers.ts';
 
 const rejects = (fn: () => unknown, code: string, re?: RegExp) =>
   assert.throws(

@@ -1,14 +1,13 @@
 import { overduePastGrace } from '../../domain/ageing.ts';
 import { AppError } from '../../shared/errors.ts';
 import { formatKes } from '../../shared/money.ts';
-import { addDays, nairobiDate } from '../../shared/time.ts';
+import { addDays } from '../../shared/time.ts';
 import { audit } from '../audit.ts';
 import { OFFICE, requireStaff, type Actor, type Ctx } from '../context.ts';
 import { post } from '../journal.ts';
 import {
   balanceOf,
   cleanText,
-  isDisconnected,
   openPeriod,
   requireConnection,
   tariffFor,

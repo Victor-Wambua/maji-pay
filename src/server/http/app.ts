@@ -5,6 +5,7 @@ import { verifyAuditChain } from '../audit.ts';
 import { OFFICE, requireStaff, type Actor, type Ctx } from '../context.ts';
 import { randomBytes } from '../crypto.ts';
 import { verifyLedger } from '../journal.ts';
+import { openPeriod } from '../queries.ts';
 import * as adjustments from '../services/adjustments.ts';
 import { customerLogin, login, logout, resolveSession } from '../services/auth.ts';
 import * as billing from '../services/billing.ts';
@@ -283,24 +284,9 @@ export function createApp(opts: AppOptions): Hono<AppEnv> {
   });
   app.post('/api/bills/run', staff, (c) => c.json({ data: billing.runBills(ctx, A(c)) }, 201));
   app.get('/api/bills', staff, (c) => {
-    const p = period(c) ?? '';
+    const p = period(c) ?? openPeriod(ctx);
     return c.json({
-      data: {
-        run: billing.runSummary(
-          ctx,
-          A(c),
-          p ||
-            ctx.db.one<{ period: string }>(`SELECT period FROM periods WHERE status = 'open'`)?.period ||
-            '',
-        ),
-        bills: billing.listBills(
-          ctx,
-          A(c),
-          p ||
-            ctx.db.one<{ period: string }>(`SELECT period FROM periods WHERE status = 'open'`)?.period ||
-            '',
-        ),
-      },
+      data: { run: billing.runSummary(ctx, A(c), p), bills: billing.listBills(ctx, A(c), p) },
     });
   });
   app.get('/api/bills/:id', staff, (c) =>

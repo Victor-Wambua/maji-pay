@@ -131,7 +131,7 @@ export function cleanText(v: unknown, min: number, max: number, field: string, w
   const t =
     typeof v === 'string'
       ? v
-          .replace(/[\u0000-\u001f\u007f]/g, ' ')
+          .replace(/\p{Cc}/gu, ' ')
           .replace(/\s+/g, ' ')
           .trim()
       : '';

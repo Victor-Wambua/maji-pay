@@ -13,7 +13,7 @@ const roster = [
 
 describe('normaliseAccount', () => {
   test('ignores case, spaces and separators', () => {
-    assert.equal(normaliseAccount(' adm/10-34 '), 'KJ1034');
+    assert.equal(normaliseAccount(' kj/10-34 '), 'KJ1034');
     assert.equal(normaliseAccount(''), '');
   });
 });

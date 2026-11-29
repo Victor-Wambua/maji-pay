@@ -3,7 +3,7 @@ import { AppError } from '../../shared/errors.ts';
 import { tenthsOfPercent } from '../../shared/money.ts';
 import { formatPeriod, nextPeriod } from '../../shared/time.ts';
 import { audit } from '../audit.ts';
-import { OFFICE, OFFICE_AND_VIEWER, requireStaff, type Actor, type Ctx } from '../context.ts';
+import { OFFICE_AND_VIEWER, requireStaff, type Actor, type Ctx } from '../context.ts';
 import { openPeriod } from '../queries.ts';
 import { accountAgeing } from './accounts.ts';
 import { productionFor } from './readings.ts';
