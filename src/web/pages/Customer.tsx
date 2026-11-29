@@ -661,6 +661,16 @@ function Tracker({
   const [busy, setBusy] = useState(false);
   const lastState = useRef('');
   const started = useRef(Date.now());
+  const heading = useRef<HTMLHeadingElement>(null);
+
+  // The account page is long on a phone and the form that sent the prompt is gone once this
+  // panel opens, so bring the panel into view and put keyboard and screen-reader focus on it.
+  useEffect(() => {
+    const el = heading.current;
+    if (!el) return;
+    el.scrollIntoView({ block: 'start' });
+    el.focus({ preventScroll: true });
+  }, []);
 
   const onView = useCallback(
     (v: RequestView) => {
@@ -696,7 +706,9 @@ function Tracker({
   if (!view) {
     return (
       <section className="section stack" aria-labelledby="h-track">
-        <h2 id="h-track">{S.customer.progressTitle}</h2>
+        <h2 id="h-track" ref={heading} tabIndex={-1}>
+          {S.customer.progressTitle}
+        </h2>
         <Loading label={S.customer.sendingState} />
       </section>
     );
@@ -709,7 +721,9 @@ function Tracker({
 
   return (
     <section className="section stack" aria-labelledby="h-track" aria-busy={inFlight}>
-      <h2 id="h-track">{S.customer.progressTitle}</h2>
+      <h2 id="h-track" ref={heading} tabIndex={-1}>
+        {S.customer.progressTitle}
+      </h2>
       <ol className="progress-steps" aria-label={S.customer.progressTitle}>
         {[
           S.customer.steps.sent,

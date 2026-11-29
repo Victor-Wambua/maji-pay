@@ -34,6 +34,21 @@ test.describe('the household', () => {
     expect(create?.headers['idempotency-key']).toMatch(/^maji-MP/);
   });
 
+  test('after the prompt is sent the status panel is in view and holds focus, on a phone', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 780 });
+    await customerSignIn(page);
+    await page.getByLabel('Amount (KES)').fill('300');
+    await page.getByRole('button', { name: 'Send the prompt' }).click();
+    const panel = page.locator('#h-track');
+    await expect(panel).toBeFocused();
+    await expect(panel).toBeInViewport();
+    await expect(page.getByRole('heading', { name: 'Payment received' })).toBeVisible({ timeout: 30_000 });
+    await expect(panel).toBeFocused();
+    await expect(panel).toBeInViewport();
+  });
+
   test('a cancelled prompt is not a payment; an amount over the mock cap is refused with what to do', async ({
     page,
   }) => {

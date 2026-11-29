@@ -78,6 +78,22 @@ commit.
 | 768      |            |          |       |
 | 1440     |            |          |       |
 
+### Reader and office steps not verified in a browser by a person
+
+Every reader and office flow below is driven in real Chromium, Firefox and WebKit by Playwright, and each of the 38 views is
+scanned by axe and photographed. Nobody has yet walked them by eye. Steps that no browser run covers at all:
+
+- Reader: the phone keypad's Next key (`enterkeyhint`) on a real Android or iPhone keyboard; keying with one hand and gloves;
+  a round started with no signal and handed in later on a real phone; the page waking after the phone has slept mid-round.
+- Reader: reading a meter whose number is worn, and any wording of the flags as a real reader would understand it (assumption A4).
+- Office: the reminder drafts and the copy-to-clipboard buttons (the clipboard is not exercised in any test; the permission
+  prompt differs by browser).
+- Office: printing a bill, receipt or statement on a real printer (the PDF page size is tested, the paper is not).
+- Office: the statement import against a real paybill export (the format is modelled, not checked).
+- Office: more than one person in one scheme at once (the demo has one browser and one database; the lock between tabs is
+  tested, two real people are not).
+- Customer: the real Safaricom sandbox prompt (no payment was sent to it by the builder).
+
 ## 4. Owner device checklist (cannot be done by the builder)
 
 1. Open the live demo on a real Android phone (Chrome) and, if available, an iPhone (Safari). As the reader, open Route 1, use the
