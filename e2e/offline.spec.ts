@@ -41,7 +41,7 @@ test.describe('offline', () => {
     await page.getByLabel('Reading now').fill(String(previous + 8));
     await page.getByRole('button', { name: 'Save and next' }).click();
     await expect(page.getByRole('heading', { level: 1, name: /KJ-0102/ })).toBeVisible();
-    await page.getByRole('link', { name: 'Back to the route' }).click();
+    await page.getByRole('link', { name: 'Back to route' }).click();
     await expect(page.getByText('Saved, not yet submitted').first()).toBeVisible();
     await page.reload();
     await expect(page.getByText('Saved, not yet submitted').first()).toBeVisible(); // survives a reload, still offline

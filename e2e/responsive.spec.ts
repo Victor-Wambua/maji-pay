@@ -104,14 +104,13 @@ test.describe('touch targets and spacing on a phone', () => {
     await signOut(page);
     await customerSignIn(page);
     await tooSmall(page, 'customer');
-    await signOut(page).catch(() => undefined);
   });
 
   test('the reader’s reading field and primary button are in view with the on-screen keyboard open', async ({
     page,
   }) => {
-    // A phone keyboard covers roughly the lower 45 % of a 360 x 740 screen: simulate it with a short viewport.
-    await page.setViewportSize({ width: 360, height: 420 });
+    // A phone keyboard and the browser bars leave roughly 480 px of a 360 x 800 screen: simulate that with a short viewport.
+    await page.setViewportSize({ width: 360, height: 480 });
     await signIn(page, 'reader');
     await page.goto('/#/reader/route/1');
     await page.getByRole('link', { name: /KJ-0101/ }).click();
@@ -119,6 +118,8 @@ test.describe('touch targets and spacing on a phone', () => {
     const input = page.getByLabel('Reading now');
     await expect(input).toBeInViewport();
     await expect(page.getByRole('button', { name: 'Save and next' })).toBeInViewport();
+    // and the keyboard's own action key saves too, so the button need not be seen at all
+    await expect(input).toHaveAttribute('enterkeyhint', 'next');
   });
 
   test('checkboxes and radios have a 44 px row to tap', async ({ page }) => {

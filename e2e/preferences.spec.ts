@@ -27,7 +27,8 @@ test.describe('user preferences', () => {
     await page.getByRole('button', { name: 'Send the prompt' }).click();
     const spinner = page.locator('.spinner').first();
     await expect(spinner).toBeVisible();
-    expect(await spinner.evaluate((el) => getComputedStyle(el).animationName)).toBe('none');
+    const name = await spinner.evaluate((el) => getComputedStyle(el).animationName);
+    expect(['none', '']).toContain(name);
   });
 
   test('forced colours (Windows high contrast): buttons keep a border and focus stays visible', async ({

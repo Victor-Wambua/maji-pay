@@ -23,6 +23,7 @@ test.describe('no third-party requests', () => {
     await expect(page.getByRole('heading', { name: 'Payment received' })).toBeVisible({ timeout: 30_000 });
     await page.goto('/#/pay/account');
     await page.getByRole('button', { name: 'Sign out' }).click();
+    await expect(page.getByRole('button', { name: 'Open my account' })).toBeVisible();
     await signIn(page, 'treasurer', '/office/payments');
     await expect(page.getByRole('heading', { name: 'Payments' }).first()).toBeVisible();
     await signOut(page);
@@ -71,7 +72,7 @@ test.describe('no third-party requests', () => {
         document.querySelector('meta[http-equiv="Content-Security-Policy"]')?.getAttribute('content') ?? '',
     );
     expect(csp).toContain("script-src 'self' 'wasm-unsafe-eval'");
-    expect(csp).not.toMatch(/unsafe-inline|unsafe-eval(?!\w)/);
+    expect(csp).not.toMatch(/'unsafe-inline'|'unsafe-eval'/);
     expect(csp).toContain("object-src 'none'");
     expect(csp).toContain(
       "connect-src 'self' https://mpesa-gateway.victorwambua004.workers.dev https://gateway-sbx.victorwambua004.workers.dev",
@@ -83,9 +84,10 @@ test.describe('no third-party requests', () => {
     await page.getByLabel('What you saw').fill('<img src=x onerror=window.__pwned=1> leaking');
     await page.getByRole('button', { name: 'Send the report' }).click();
     await expect(page.getByText('Sent. The water office has it.')).toBeVisible();
-    await signOut(page).catch(() => undefined);
+    await page.getByRole('button', { name: 'Sign out' }).click();
+    await expect(page.getByRole('button', { name: 'Open my account' })).toBeVisible();
     await signIn(page, 'treasurer', '/office/check');
-    await expect(page.getByText('<img src=x onerror=window.__pwned=1> leaking')).toBeVisible();
+    await expect(page.getByText('<img src=x onerror=window.__pwned=1> leaking').first()).toBeVisible();
     expect(await page.evaluate(() => (window as unknown as { __pwned?: number }).__pwned)).toBeUndefined();
   });
 });

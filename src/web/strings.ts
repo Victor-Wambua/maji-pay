@@ -33,7 +33,7 @@ export const S = {
   },
   banner: {
     short: 'Demo with sample data that stays in this browser. No real money moves.',
-    more: 'What is simulated',
+    more: 'Details',
     less: 'Hide this',
     text: 'A demonstration with sample data that stays in this browser. The reader, the office and the customer all run here, in one browser. M-Pesa prompts go to a mock gateway unless you choose the Safaricom sandbox. The tariff is invented. No real money moves and no real person is in the data.',
     guide: 'Try this',
@@ -323,9 +323,9 @@ export const S = {
     demoDone: 'Sample readings saved.',
   },
   entry: {
-    title: (account: string) => `Reading for ${account}`,
+    title: (account: string) => account,
     reading: 'Reading now',
-    readingHint: 'The black digits, as a whole number.',
+    readingLabel: 'Reading now (the black digits)',
     previous: 'Last reading',
     use: 'Use this month',
     usual: (n: number) => `Usual: ${n.toLocaleString('en-KE')} m³`,
@@ -344,7 +344,7 @@ export const S = {
     savedFlag: 'Saved and flagged for the treasurer.',
     alreadySaved: 'Saved earlier. You can change it until the round is submitted.',
     locked: 'This round was submitted. To change a reading, ask the treasurer.',
-    backToRoute: 'Back to the route',
+    backToRoute: 'Back to route',
     estimateTitle: 'Record why you could not read it',
     estimateBody:
       'The bill will be an estimate (the average of the last three real months) and is trued up at the next real reading.',

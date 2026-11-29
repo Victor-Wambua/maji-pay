@@ -343,7 +343,6 @@ export function MeterEntry({ routeId, meterId }: { routeId: string; meterId: str
   return (
     <Page>
       <div className="stack-lg">
-        <Link to={`/reader/route/${routeId}`}>{S.entry.backToRoute}</Link>
         <Async resource={round}>
           {(r) => {
             const line = r.meters.find((m) => String(m.meterId) === meterId);
@@ -453,13 +452,14 @@ function EntryForm({
   const describedBy = ['use-line', error ? 'entry-err' : ''].filter(Boolean).join(' ');
 
   return (
-    <div className="stack-lg entry">
-      <div className="stack">
+    <div className="stack entry">
+      <div className="entry-head">
         <H1>{S.entry.title(line.accountNo)}</H1>
-        <p className="entry-where">
-          {line.landmark} · {S.reader.meterNo} <span className="mono">{line.meterNo}</span>
-        </p>
+        <Link to={`/reader/route/${routeId}`}>{S.entry.backToRoute}</Link>
       </div>
+      <p className="entry-where">
+        {line.landmark} · <span className="mono">{line.meterNo}</span>
+      </p>
 
       {locked && <Alert tone="warn">{S.entry.locked}</Alert>}
       {line.replacedThisMonth && <Alert tone="info">{S.entry.replaceDone}</Alert>}
@@ -477,10 +477,7 @@ function EntryForm({
         </dl>
 
         <div className="field">
-          <label htmlFor="reading">{S.entry.reading}</label>
-          <p className="hint" id="reading-hint">
-            {S.entry.readingHint}
-          </p>
+          <label htmlFor="reading">{S.entry.readingLabel}</label>
           <input
             ref={inputRef}
             id="reading"
@@ -493,7 +490,7 @@ function EntryForm({
             maxLength={8}
             value={text}
             readOnly={locked}
-            aria-describedby={`reading-hint ${describedBy}`}
+            aria-describedby={describedBy}
             aria-invalid={error ? true : undefined}
             onChange={(e) => {
               setText(e.target.value.replace(/\D/g, ''));
@@ -518,6 +515,12 @@ function EntryForm({
           )}
         </p>
 
+        {!locked && (
+          <button type="submit" className="btn primary big" disabled={busy} aria-disabled={busy}>
+            {busy ? S.entry.saving : next ? S.entry.save : S.entry.saveLast}
+          </button>
+        )}
+
         {flags.length > 0 && (
           <Alert tone="warn" title={S.entry.flagTitle}>
             <ul>
@@ -530,9 +533,6 @@ function EntryForm({
 
         {!locked && (
           <>
-            <button type="submit" className="btn primary big" disabled={busy} aria-disabled={busy}>
-              {busy ? S.entry.saving : next ? S.entry.save : S.entry.saveLast}
-            </button>
             {line.reading && <p className="hint">{S.entry.alreadySaved}</p>}
             <div className="row">
               <button type="button" className="btn" onClick={() => setDialog('estimate')}>

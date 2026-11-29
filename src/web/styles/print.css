@@ -5,6 +5,10 @@
 @page {
   margin: 14mm;
 }
+@page bill {
+  size: A5 portrait;
+  margin: 12mm;
+}
 @page receipt {
   size: A5 portrait;
   margin: 12mm;
@@ -100,6 +104,9 @@
   }
   table.stack td {
     display: table-cell;
+  }
+  .bill-sheet {
+    page: bill;
   }
   .receipt-sheet {
     page: receipt;

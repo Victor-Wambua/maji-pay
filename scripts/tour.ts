@@ -59,6 +59,13 @@ export async function tour(page: Page, visit: Visit): Promise<void> {
   await page.getByRole('button', { name: 'I could not read it' }).click();
   await view('reader-estimate-dialog');
   await page.keyboard.press('Escape');
+  // One meter read properly, so the round shows a partial state.
+  await page.getByLabel('Reading now').fill(String(previous + 6));
+  await page.getByRole('button', { name: 'Save and next' }).click();
+  await page.waitForSelector('h1:has-text("KJ-0104")');
+  await page.getByRole('link', { name: 'Back to route' }).click();
+  await page.waitForSelector('text=1 of 8 meters read');
+  await view('reader-round-partial');
   await readRoute1(page);
   await view('reader-round-submitted');
   await signOut(page);
@@ -149,4 +156,12 @@ export async function tour(page: Page, visit: Visit): Promise<void> {
   await signIn(page, 'chair');
   await page.waitForSelector('#page-title');
   await view('committee-dashboard');
+
+  // ---- a session that the server no longer knows: the next click says so, and nothing is lost silently -------------------
+  await page.evaluate(() =>
+    fetch('./api/auth/logout', { method: 'POST', headers: { 'X-Requested-With': 'maji-pay' } }),
+  );
+  await page.getByLabel('Show month').selectOption({ index: 1 });
+  await page.waitForSelector('text=Your session ended. Sign in again.');
+  await view('signin-session-ended');
 }

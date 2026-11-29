@@ -654,7 +654,7 @@ td .btn.link {
   table.stack tfoot th {
     border: 0;
     display: grid;
-    grid-template-columns: minmax(6.5rem, 38%) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
     gap: var(--s-3);
     padding: var(--s-1) 0;
   }
@@ -667,6 +667,7 @@ td .btn.link {
   table.stack td.num,
   table.stack th.num {
     text-align: start;
+    white-space: normal;
   }
   table.stack td[data-label=''] {
     grid-template-columns: 1fr;
@@ -1003,18 +1004,42 @@ a.meter-row:hover {
   font-weight: 600;
 }
 
-/* ---- keying a reading: the field and the primary button stay in the top half, above a phone's keypad ---- */
+/* ---- keying a reading: compact, so the field and the primary button stay in view above a phone's keypad ---- */
 .entry {
   max-width: 34rem;
 }
+.entry.stack > * + * {
+  margin-block-start: var(--s-3);
+}
+.entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-1) var(--s-4);
+}
+.entry-head h1 {
+  font-size: var(--step-2);
+}
+.entry-head a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+}
 .entry-where {
   color: var(--ink-2);
+  margin-block-start: 0 !important;
 }
 .entry-facts {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--s-2) var(--s-6);
+  gap: var(--s-1) var(--s-6);
   margin: 0;
+}
+.entry-facts > div {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-2);
 }
 .entry-facts dt {
   color: var(--ink-2);
@@ -1023,18 +1048,18 @@ a.meter-row:hover {
 .entry-facts dd {
   margin: 0;
   font-family: var(--font-display);
-  font-size: var(--step-2);
+  font-size: var(--step-1);
   font-weight: 600;
 }
 .reading-input {
   inline-size: 100%;
   font: inherit;
   font-family: var(--font-mono);
-  font-size: var(--step-4);
+  font-size: var(--step-3);
   font-weight: 600;
   letter-spacing: 0.04em;
-  min-height: 4rem;
-  padding: var(--s-2) var(--s-3);
+  min-height: 3.5rem;
+  padding: var(--s-1) var(--s-3);
   color: var(--ink);
   background: var(--surface);
   border: 2px solid var(--rule-strong);
@@ -1044,7 +1069,6 @@ a.meter-row:hover {
   border-color: var(--danger);
 }
 .use-line {
-  font-size: var(--step-1);
   min-height: 1.6em;
 }
 
@@ -1055,7 +1079,9 @@ a.meter-row:hover {
 }
 .balance-figure {
   font-family: var(--font-display);
-  font-size: var(--step-5);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: clamp(1.75rem, 11vw, var(--step-5));
   font-weight: 600;
   line-height: 1.1;
   margin: 0;
@@ -1107,4 +1133,34 @@ a.meter-row:hover {
 }
 .banner-more {
   flex-basis: 100%;
+}
+
+/* The demo banner: one short line and a toggle on a phone; everything in a row from tablet width. */
+.banner-short {
+  flex: 1 1 10rem;
+}
+.banner .banner-extra {
+  display: none;
+}
+.banner .banner-extra[data-open='true'] {
+  display: flex;
+}
+@media (min-width: 48rem) {
+  .banner .banner-extra {
+    display: flex;
+  }
+}
+.banner .banner-toggle {
+  flex: 0 0 auto;
+}
+@media (max-width: 29.99rem) {
+  .who .role {
+    display: none;
+  }
+  .page-head .inner .who {
+    gap: var(--s-2);
+  }
+}
+.banner {
+  gap: 0 var(--s-3);
 }

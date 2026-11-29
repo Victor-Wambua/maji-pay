@@ -30,29 +30,27 @@ export function Banner({
   return (
     <>
       <div className="banner" role="region" aria-label="About this demo">
-        <p>
-          {S.banner.short}{' '}
-          <button
-            type="button"
-            className="btn link"
-            aria-expanded={more}
-            aria-controls="banner-more"
-            onClick={() => setMore(!more)}
-          >
-            {more ? S.banner.less : S.banner.more}
-          </button>
-        </p>
-        {more && (
-          <p id="banner-more" className="banner-more">
-            {S.banner.text}
-          </p>
-        )}
-        <div className="row">
+        <p className="banner-short">{S.banner.short}</p>
+        <button
+          type="button"
+          className="btn link banner-toggle"
+          aria-expanded={more}
+          aria-controls="banner-more"
+          onClick={() => setMore(!more)}
+        >
+          {more ? S.banner.less : S.banner.more}
+        </button>
+        <div className="banner-extra row" data-open={more}>
           <Link to="/guide">{S.banner.guide}</Link>
           <button type="button" className="btn quiet" onClick={() => setConfirm(true)}>
             {S.banner.reset}
           </button>
         </div>
+        {more && (
+          <p id="banner-more" className="banner-more">
+            {S.banner.text}
+          </p>
+        )}
       </div>
       {saved === 'unavailable' && (
         <p className="notice-bar" role="status">
@@ -105,7 +103,7 @@ export function SiteHeader({ area }: { area: 'office' | 'reader' | 'customer' | 
           {(area === 'office' || area === 'reader') && session.staff && (
             <>
               <span>
-                {session.staff.name} <span className="muted">({S.roles[session.staff.role]})</span>
+                {session.staff.name} <span className="muted role">({S.roles[session.staff.role]})</span>
               </span>
               <button type="button" className="btn quiet" onClick={() => void staffSignOut()}>
                 {S.nav.signOut}
