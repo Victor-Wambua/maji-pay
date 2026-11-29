@@ -1,0 +1,44 @@
+{
+  "base": "http://127.0.0.1:4817",
+  "profile": "mobile 412x823, CPU 4x, Slow 4G (1.6 Mbit/s, 150 ms), cache disabled",
+  "out": {
+    "landing": {
+      "runs": 3,
+      "totalGz": 95510,
+      "jsGz": 89205,
+      "shellJsGz": 89205,
+      "wasmGz": 0,
+      "requests": 4,
+      "hosts": [
+        "127.0.0.1:4817"
+      ],
+      "lcp": 900,
+      "cls": 0,
+      "ready": 906,
+      "signedIn": 0,
+      "inp": 0,
+      "marks": {}
+    },
+    "office": {
+      "runs": 3,
+      "totalGz": 514116,
+      "jsGz": 171157,
+      "shellJsGz": 89205,
+      "wasmGz": 336401,
+      "requests": 14,
+      "hosts": [
+        "127.0.0.1:4817"
+      ],
+      "lcp": 888,
+      "cls": 0.019,
+      "ready": 903,
+      "signedIn": 4927,
+      "inp": 48,
+      "marks": {
+        "maji:start": 1433,
+        "maji:engine-ready": 3217,
+        "maji:seeded": 4253
+      }
+    }
+  }
+}

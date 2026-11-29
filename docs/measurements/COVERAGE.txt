@@ -1,0 +1,526 @@
+
+> maji-pay@0.1.0 coverage
+> node --import ./tests/guard.ts --test --experimental-test-coverage --test-coverage-include="src/domain/**" --test-coverage-include="src/server/**" --test-coverage-include="src/shared/**" --test-coverage-lines=90 --test-coverage-branches=90 --test-concurrency=1 "tests/**/*.test.ts"
+
+▶ adjustments need a second person
+  ✔ a request changes nothing until it is approved, then reduces the balance and posts to the journal (127.243667ms)
+  ✔ the person who asked cannot decide it, in the service or in the database (117.490667ms)
+  ✔ a treasurer, reader and viewer cannot decide (125.7525ms)
+  ✔ a decided request cannot be decided again or edited (128.38825ms)
+  ✔ limits: a credit cannot exceed the bill it names, a waiver cannot exceed what is owed, only a correction adds a charge (130.299458ms)
+  ✔ a charge correction adds to the balance and to sales (131.349ms)
+✔ adjustments need a second person (761.341958ms)
+▶ a dispute never edits a bill
+  ✔ a customer opens one, the treasurer resolves it with a credit request, the manager approves it (127.873833ms)
+  ✔ "no change" closes it with the reason and creates no adjustment (126.763833ms)
+  ✔ a customer can only dispute their own bill, and only once at a time (128.422125ms)
+✔ a dispute never edits a bill (383.231042ms)
+▶ ageBalance
+  ✔ payments settle the oldest charge first and the rest is bucketed by days overdue (1.318292ms)
+  ✔ money beyond what is owed is a credit (0.064667ms)
+  ✔ bucket edges: 0, 1, 30, 31, 60, 61, 90, 91 days (0.053417ms)
+  ✔ property: buckets add up to what is owed, and owed plus credit-used equals charged (4.986709ms)
+  ✔ property: more money in never increases what is owed in any bucket (3.337625ms)
+✔ ageBalance (10.425625ms)
+▶ overduePastGrace
+  ✔ only unpaid amounts past the grace days count, and the threshold decides who is listed (0.119333ms)
+✔ overduePastGrace (0.16425ms)
+▶ nonRevenueWater
+  ✔ produced minus billed, as a number and as tenths of a percent (0.155916ms)
+  ✔ billed above produced is a negative loss and no percentage: the source meter needs checking (0.042167ms)
+  ✔ nothing produced gives zero, not a division error (0.037833ms)
+  ✔ property: loss plus billed equals produced; the percentage is within 0 to 100 when billed is within produced (0.518167ms)
+✔ nonRevenueWater (0.833709ms)
+▶ append-only tables
+  ✔ readings: no UPDATE and no DELETE (126.2395ms)
+  ✔ reading_reviews: no UPDATE and no DELETE (123.347ms)
+  ✔ round_submissions: no UPDATE and no DELETE (124.533292ms)
+  ✔ meters: no UPDATE and no DELETE (126.279916ms)
+  ✔ tariffs: no UPDATE and no DELETE (126.938709ms)
+  ✔ tariff_bands: no UPDATE and no DELETE (123.245833ms)
+  ✔ bill_runs: no UPDATE and no DELETE (127.546792ms)
+  ✔ bills: no UPDATE and no DELETE (124.052375ms)
+  ✔ bill_lines: no UPDATE and no DELETE (128.189375ms)
+  ✔ payments: no UPDATE and no DELETE (131.913709ms)
+  ✔ allocations: no UPDATE and no DELETE (124.095208ms)
+  ✔ receipts: no UPDATE and no DELETE (127.744375ms)
+  ✔ journal_entries: no UPDATE and no DELETE (123.281ms)
+  ✔ journal_lines: no UPDATE and no DELETE (122.8905ms)
+  ✔ audit_log: no UPDATE and no DELETE (124.264958ms)
+  ✔ imports: no UPDATE and no DELETE (126.578ms)
+✔ append-only tables (2012.379791ms)
+▶ the audit log is a hash chain
+  ✔ is intact after normal use (113.417792ms)
+  ✔ an edit made behind the application’s back is found, with the line where it starts (111.908625ms)
+  ✔ records who did what and never a phone number or a PIN (110.504625ms)
+✔ the audit log is a hash chain (335.982583ms)
+▶ staff sign-in
+  ✔ a right username and PIN opens a session; the PIN is stored only as a salted hash (175.219958ms)
+  ✔ a wrong username and a wrong PIN look the same (165.553541ms)
+  ✔ five wrong PINs lock the account for a minute, then two, and a right PIN is refused while locked (385.592292ms)
+  ✔ a successful sign-in clears the failure count (379.914791ms)
+  ✔ the lock and the audit line are recorded (248.229042ms)
+  ✔ a PIN is six digits and a username is plain (113.252625ms)
+  ✔ the production scrypt parameters are the documented ones (0.095375ms)
+✔ staff sign-in (1468.700625ms)
+▶ sessions
+  ✔ expire after 30 minutes idle and after 12 hours, and sliding keeps an active one alive (169.760833ms)
+  ✔ sign-out ends the session on the server; a customer token is not a staff token (139.612417ms)
+  ✔ tokens are stored as hashes, so the table does not hold a usable one (137.086625ms)
+✔ sessions (446.636167ms)
+▶ the bill run: what must be true before it starts
+  ✔ refused while a route is not submitted (123.406333ms)
+  ✔ refused while a flagged reading has no decision, and allowed once it has one (119.967084ms)
+  ✔ cannot run twice for a month (114.888542ms)
+  ✔ the reader cannot run it (115.811208ms)
+✔ the bill run: what must be true before it starts (474.9105ms)
+▶ a bill
+  ✔ is the standing charge plus tiered use, line by line, and the lines add up to the total (114.542708ms)
+  ✔ carries the balance brought forward as a snapshot, not as a second charge (118.445334ms)
+  ✔ is written with the tariff of its month, and a later tariff change does not touch it (117.785292ms)
+  ✔ a tariff with a gap, an overlap or a fractional rate is refused with the band to blame (110.975875ms)
+  ✔ a disconnected account is not billed (113.05275ms)
+  ✔ the journal records every bill and the books agree (112.694917ms)
+  ✔ property: every bill equals the tariff function for the use billed, and its lines add up (2300.761041ms)
+  ✔ refuses an absurd bill at the database: lines above the total cannot be written (114.352542ms)
+  ✔ payments reduce the balance and the amount still due on the bill is derived oldest first (115.590292ms)
+✔ a bill (3218.632375ms)
+▶ two actors at once
+  ✔ two payments racing for the same balance: both counted, the second leaves a credit, books agree (130.560292ms)
+  ✔ the same receipt arriving from two places at once is one payment (114.424834ms)
+  ✔ two staff resolving the same exception: one wins, the other is told (115.551834ms)
+  ✔ two managers deciding the same request: one wins (116.935458ms)
+  ✔ two bill runs at once: one makes the bills, the other is told they exist (119.346166ms)
+  ✔ a reader and a treasurer keying the same meter: no second effective reading, the history keeps both (114.722917ms)
+  ✔ a failure half-way through a payment rolls everything back, including the receipt number (113.459584ms)
+  ✔ a failure half-way through the bill run leaves no bills at all (117.302042ms)
+  ✔ on a real file, a second connection cannot write while the first holds the write lock (5.230041ms)
+✔ two actors at once (948.46525ms)
+▶ customer sign-in: account number and registered phone
+  ✔ opens the account whatever the account number’s case or separators and however the phone is written (130.348125ms)
+  ✔ a wrong phone, a wrong account, an unknown account and a bad format all give the same answer (122.655875ms)
+  ✔ five failures on one account lock it for 15 minutes, even when the client string changes (124.884708ms)
+  ✔ walking through account numbers from one client is stopped after twenty misses (124.408292ms)
+  ✔ the phone is held only as a keyed hash and a masked copy (119.79125ms)
+  ✔ sessions are short and a customer token is not a staff token (124.153291ms)
+  ✔ an erased customer can no longer sign in, and a live session ends (123.957125ms)
+✔ customer sign-in: account number and registered phone (871.070208ms)
+▶ the node:sqlite driver keeps the Db contract
+  ✔ run, all and one return plain objects, counts and the last id (1.619334ms)
+  ✔ foreign keys are enforced (0.254375ms)
+  ✔ transactions commit, roll back on a throw, and nested calls join the outer one (0.184959ms)
+  ✔ the schema loads with its triggers, and loading it twice is a no-op (5.127ms)
+✔ the node:sqlite driver keeps the Db contract (7.827917ms)
+▶ the sql.js (WebAssembly) driver keeps the Db contract
+  ✔ run, all and one return plain objects, counts and the last id (14.021709ms)
+  ✔ foreign keys are enforced (0.577458ms)
+  ✔ transactions commit, roll back on a throw, and nested calls join the outer one (0.822709ms)
+  ✔ the schema loads with its triggers, and loading it twice is a no-op (15.103166ms)
+✔ the sql.js (WebAssembly) driver keeps the Db contract (30.636959ms)
+▶ database bytes
+  ✔ sql.js exports bytes that open as the same database; the Node driver says it has none (8.379833ms)
+✔ database bytes (8.439541ms)
+▶ who is on the disconnection list
+  ✔ only accounts whose unpaid amount past the grace days reaches the threshold (136.676708ms)
+  ✔ a bill that is not yet past due plus the grace days does not count (114.978542ms)
+  ✔ paying clears the account off the list (118.1945ms)
+  ✔ an open dispute leaves the account off the list (118.442667ms)
+✔ who is on the disconnection list (489.077333ms)
+▶ deciding
+  ✔ nothing disconnects by itself, however old the debt (121.457709ms)
+  ✔ only a manager can approve or defer (121.754167ms)
+  ✔ approval records the decision and adds the reconnection fee as a visible charge (118.391333ms)
+  ✔ deferring takes the account off the list until the date, then it comes back (118.759958ms)
+  ✔ an account must be on the list to be approved (117.417333ms)
+✔ deciding (598.055042ms)
+▶ reconnection
+  ✔ a later payment puts the customer in the queue; it is never automatic and needs the fee paid (120.959917ms)
+  ✔ decisions are append-only (120.768834ms)
+✔ reconnection (241.8625ms)
+▶ the customer’s journey over HTTP
+  ✔ sign in, see the bill, pay by the simulator, poll to a receipt, report a fault, open a dispute (157.825292ms)
+✔ the customer’s journey over HTTP (158.499542ms)
+▶ the office over HTTP
+  ✔ reader keys a round; treasurer reviews, bills, imports the sample statement, resolves an exception; manager closes the month (249.0825ms)
+  ✔ disconnection decisions and a dispute over HTTP (165.672166ms)
+✔ the office over HTTP (414.891167ms)
+▶ estimating a meter that could not be read
+  ✔ needs a reason from the list and some history to average (161.332667ms)
+  ✔ a reader cannot state an estimate by hand; a treasurer can (138.159292ms)
+  ✔ the estimate is the average of recent real uses and the bill says estimated (127.037083ms)
+  ✔ two estimates in a row are flagged (119.618083ms)
+✔ estimating a meter that could not be read (547.141708ms)
+▶ true-up at the next real reading
+  ✔ two estimated months of 10 followed by a meter that moved 26 bills 6 more, and no water is billed twice (125.605542ms)
+  ✔ an estimate that was too high leaves a credit in cubic metres that is used next month (124.654ms)
+✔ true-up at the next real reading (250.402708ms)
+▶ normaliseAccount
+  ✔ ignores case, spaces and separators (0.503ms)
+✔ normaliseAccount (1.102833ms)
+▶ editDistance
+  ✔ counts a swap of neighbours as one edit (0.13425ms)
+  ✔ property: symmetric, zero only for equal strings, bounded by the longer length (3.979208ms)
+✔ editDistance (4.173541ms)
+▶ suggest
+  ✔ finds a swapped pair, labels the reason, and marks near-equal candidates ambiguous (4.825708ms)
+  ✔ labels a missing, an extra and a different character (0.070417ms)
+  ✔ recognises a letter typed for a digit and an account prefix (0.06675ms)
+  ✔ two edits are suggested for a long number, never for a short one (0.736375ms)
+  ✔ an exact match is not a suggestion, results are ordered and capped (0.1005ms)
+  ✔ property: never suggests the exact account, never more than three, always within two edits (3.411375ms)
+✔ suggest (9.315459ms)
+▶ the gateway client
+  ✔ creates a payment with the Idempotency-Key, the publishable key and the documented body (23.64425ms)
+  ✔ HTTP 200 means the same Idempotency-Key was replayed (0.212417ms)
+  ✔ reads a payment by id, and reads the config without credentials (0.258625ms)
+  ✔ maps each documented error to a kind (0.998792ms)
+  ✔ a 429 carries Retry-After in seconds or as a date; a network failure or timeout is "unreachable" (21.662541ms)
+  ✔ parseRetryAfter clamps to something a person will wait for (0.778917ms)
+  ✔ the tests themselves cannot reach a live gateway (0.090208ms)
+✔ the gateway client (48.324208ms)
+▶ paying by prompt: the happy path
+  ✔ creates a request first, sends the account number as the reference, and records nothing until the gateway says succeeded (128.737875ms)
+  ✔ polling more often than the gap does not ask the gateway again (132.226875ms)
+  ✔ honours Retry-After: no asks until it has passed (128.639541ms)
+✔ paying by prompt: the happy path (390.346708ms)
+▶ double submit, reload and replay
+  ✔ the same create key is the same request: the gateway is called once (128.28175ms)
+  ✔ another customer cannot reuse the key or read the request (129.430208ms)
+  ✔ the same success seen twice is one payment (a reload, two tabs) (127.482834ms)
+  ✔ an answer lost on the way back: the retry carries the same key and the gateway replays the same payment (130.745333ms)
+  ✔ the gateway refusing a second prompt for the same account while one is pending is reported plainly (128.196375ms)
+✔ double submit, reload and replay (644.386708ms)
+▶ failure paths
+  ✔ gateway unreachable at the start: nothing was sent and the request can be retried (128.420208ms)
+  ✔ an amount over the gateway’s cap is refused with what to do, before anything is stored (127.461417ms)
+  ✔ declined, cancelled and timed out end the request without touching the balance (389.559833ms)
+  ✔ a request that never reached the gateway is given up on after the window, with nothing charged (129.932708ms)
+  ✔ needs_review is never applied: it goes to the exceptions queue with next steps (134.362334ms)
+  ✔ a late success is never applied automatically, but importing the statement then records it once (129.623958ms)
+  ✔ a success after our own timeout is held for a person, not applied (128.221459ms)
+  ✔ a success that disagrees with the request (amount, reference, no receipt) is a mismatch, not a payment (518.790833ms)
+✔ failure paths (1686.71775ms)
+▶ a callback that arrives after the month was closed
+  ✔ the month cannot be closed while a prompt is still waiting for the gateway (130.380041ms)
+  ✔ a prompt that had timed out and then succeeds goes to a person; recording it later books it in the open month, with a note (133.3495ms)
+✔ a callback that arrives after the month was closed (263.856959ms)
+▶ paying for an account from the statement as well
+  ✔ a prompt that also appears on the statement is one payment (129.301834ms)
+  ✔ a statement that parked the money first: the prompt knows whose it was and applies it, once (127.124916ms)
+✔ paying for an account from the statement as well (256.550041ms)
+▶ the sandbox: opt-in, acknowledged every time, KES 1, kept out of balances
+  ✔ refused without the acknowledgement (131.766792ms)
+  ✔ charges KES 1 whatever was asked, and a success is a test receipt that touches no balance (137.700708ms)
+  ✔ a stricter reading of the acknowledgement: anything but true is refused (129.21425ms)
+✔ the sandbox: opt-in, acknowledged every time, KES 1, kept out of balances (398.832333ms)
+▶ input
+  ✔ a phone that is not a Kenyan mobile, an unknown provider, a missing key and a fractional amount are all refused (128.978334ms)
+  ✔ the stored request keeps only a masked phone number (131.916958ms)
+✔ input (261.00675ms)
+▶ HTTP: headers, CSRF, bodies, errors
+  ✔ every answer carries the security headers and a request id (144.272666ms)
+  ✔ a state change without the app header is refused, and without the session’s CSRF token too (145.053792ms)
+  ✔ a request body above the limit is refused before it is read as JSON (145.559667ms)
+  ✔ a body that is not a JSON object is refused (114.377417ms)
+  ✔ errors carry a code and a plain message, never a stack, SQL or a file path (142.413167ms)
+  ✔ database refusals are turned into messages a person can act on (142.505125ms)
+  ✔ an unknown address answers 404 in the same shape; ids that are not numbers are refused (139.629041ms)
+  ✔ the logger line holds a request id, method, path, status and time, and nothing else (143.828ms)
+  ✔ cookies: the real transport sets HttpOnly, Secure and SameSite=Strict (143.651542ms)
+  ✔ the CSV writer neutralises spreadsheet formulas, and the export needs a session (114.496458ms)
+✔ HTTP: headers, CSRF, bodies, errors (1376.724667ms)
+▶ the books after any sequence of operations
+  ✔ property: the journal balances and agrees with bills, payments and adjustments; receipts have no gap; allocations equal payments (3938.00875ms)
+✔ the books after any sequence of operations (3938.696083ms)
+▶ money
+  ✔ only positive whole shillings within the cap are money (0.662708ms)
+  ✔ amount input accepts digits and thousands commas and nothing that guesses cents (0.1245ms)
+  ✔ statement amounts allow ".00" but flag real cents (0.116333ms)
+  ✔ formatKes groups thousands and normalisePhone accepts the usual Kenyan layouts (0.22025ms)
+  ✔ property: parse(format) round trips for any amount (1.545292ms)
+✔ money (3.658375ms)
+▶ time (Africa/Nairobi, no clock reads)
+  ✔ day boundaries are at Nairobi midnight, not UTC midnight (0.170167ms)
+  ✔ weeks start on Monday, Nairobi time (0.055166ms)
+  ✔ addDays, formatting and a movable clock (0.131625ms)
+  ✔ statement times are read as Nairobi time and bad dates are refused (0.206875ms)
+✔ time (Africa/Nairobi, no clock reads) (0.635541ms)
+▶ recording a payment
+  ✔ applies it to the account, numbers the receipt and balances the books (126.746917ms)
+  ✔ is idempotent by M-Pesa receipt: the same money twice is one payment (115.441375ms)
+  ✔ is idempotent by gateway payment id, even if the receipt text differs (115.706458ms)
+  ✔ refuses an amount that is not a whole number of shillings (114.274ms)
+  ✔ an overpayment is a credit: the balance goes negative and the next bill uses it (120.829125ms)
+  ✔ receipt numbers follow on without a gap, and the database refuses a gap (116.288625ms)
+  ✔ an allocation must equal its payment (113.655583ms)
+✔ recording a payment (823.837584ms)
+▶ money that arrives without a usable account
+  ✔ is held as unidentified (not income), with no receipt, until a person chooses the account (115.53025ms)
+  ✔ is applied exactly once when a person resolves it, and the receipt is numbered then (113.505ms)
+✔ money that arrives without a usable account (229.170417ms)
+▶ receipts
+  ✔ show the customer only their own, and staff everything; the viewer sees no name (112.0585ms)
+✔ receipts (112.144291ms)
+▶ after the month closes
+  ✔ a payment is booked in the new month and says so when it was paid in the old one (118.065667ms)
+  ✔ the database refuses a payment booked into a closed month (119.363833ms)
+✔ after the month closes (237.544791ms)
+▶ closing the month
+  ✔ is refused until the bills are made (119.932792ms)
+  ✔ is a manager’s decision (116.071292ms)
+  ✔ freezes the figures as they stood, opens the next month and refuses a second close (133.908292ms)
+  ✔ a closed month can never be reopened (132.838333ms)
+  ✔ is blocked while a prompt is still waiting for the gateway (131.824458ms)
+✔ closing the month (635.396875ms)
+▶ after the close, the old month cannot be changed
+  ✔ readings, corrections, bills and approvals into it are all refused (132.483042ms)
+  ✔ an adjustment approved after the close books into the new month (132.661ms)
+  ✔ the new month starts clean: readings need doing again and the old figures do not move (130.433333ms)
+✔ after the close, the old month cannot be changed (395.771458ms)
+▶ saving the demo database in the browser
+  ✔ a change is saved, once, and the status goes unsaved then saved (1.332125ms)
+  ✔ when the browser refuses to store (full, blocked, private), the status says so and the next change tries again (0.186875ms)
+  ✔ stop ends saving, so a late save cannot bring back what a reset just deleted (0.074583ms)
+  ✔ a timer saves without anyone asking, and writes never overlap (40.658375ms)
+✔ saving the demo database in the browser (42.928333ms)
+▶ the cookie jar the in-page server uses
+  ✔ keeps cookies the server sets, sends them back, honours deletion, and survives a reload through storage (0.239791ms)
+  ✔ works with no storage at all, and with storage that throws (0.088667ms)
+✔ the cookie jar the in-page server uses (0.383875ms)
+▶ telling a returning visitor a new version is ready
+  ✔ a new worker taking over a page that already had one is announced once (0.139333ms)
+  ✔ a first-ever visit is not an update (0.037125ms)
+  ✔ coming back to a long-open tab asks the browser to look for a new worker (0.056291ms)
+✔ telling a returning visitor a new version is ready (0.293667ms)
+▶ data minimisation, export and erase
+  ✔ the database holds no full phone number and no ID number anywhere (128.832542ms)
+  ✔ a manager can export everything held about one household, and the export is audited; no one else can (119.349333ms)
+  ✔ erasing removes the name, the phone hash and the masked number, keeps the money records, and ends sessions (132.499208ms)
+  ✔ an account can be closed only when it owes nothing; closing keeps the history (129.1635ms)
+✔ data minimisation, export and erase (510.659875ms)
+▶ hostile text is stored as text, bounded, and stripped of control characters
+  ✔ a fault description with markup is kept as plain text and capped in length (122.645666ms)
+  ✔ a customer cannot fill the office’s list: five reports a day, then a polite refusal (129.218625ms)
+  ✔ a new customer gets a number from the service, a name and plot are bounded, and a bad phone is refused (125.420333ms)
+✔ hostile text is stored as text, bounded, and stripped of control characters (377.488334ms)
+▶ role checks on every endpoint (never only in the interface)
+  ✔ the table covers every staff route the app declares (128.296084ms)
+  ✔ reader: refused (403) where not allowed, never refused where allowed (181.829709ms)
+  ✔ treasurer: refused (403) where not allowed, never refused where allowed (161.460875ms)
+  ✔ manager: refused (403) where not allowed, never refused where allowed (161.639958ms)
+  ✔ viewer: refused (403) where not allowed, never refused where allowed (150.831208ms)
+  ✔ with no session every staff endpoint answers 401 (118.366333ms)
+  ✔ a customer session cannot use staff endpoints, and a staff session cannot use customer ones (140.309916ms)
+  ✔ a reader’s route list shows account numbers, meter numbers and plots, and no names, phones or balances (141.359583ms)
+  ✔ the committee viewer’s pages carry no customer names or phone numbers (143.436792ms)
+✔ role checks on every endpoint (never only in the interface) (1328.521833ms)
+▶ recording a reading
+  ✔ stores the use as the difference to the previous reading (127.5035ms)
+  ✔ refuses a reading lower than the last one, and says what to do (117.333958ms)
+  ✔ refuses text, fractions, negatives and absurd jumps (114.824333ms)
+  ✔ keying the same value again changes nothing (a double tap, a reload) (113.81475ms)
+  ✔ a different value before the round is submitted replaces the entry and keeps the old one in the history (116.817625ms)
+  ✔ flags a very high use and a zero use for a normal customer, never refuses them (122.490958ms)
+✔ recording a reading (713.637416ms)
+▶ the database refuses what the application should already have refused
+  ✔ a second effective reading for a meter and month (116.272333ms)
+  ✔ a reading lower than the previous one (116.296375ms)
+  ✔ a reading in a month that is not open (116.003208ms)
+✔ the database refuses what the application should already have refused (348.753333ms)
+▶ submitting a round
+  ✔ is refused while a meter has no reading, and says how many (112.328292ms)
+  ✔ handing in twice is the same as once (121.235042ms)
+  ✔ after the round is submitted the reader cannot change a reading, the treasurer can, with a reason (121.8125ms)
+  ✔ readings are frozen once the bills are made; a correction is an adjustment instead (122.427292ms)
+✔ submitting a round (478.035542ms)
+▶ a meter replaced mid-month
+  ✔ the month uses the old meter up to its final reading plus the new meter from its opening reading (130.956875ms)
+  ✔ the final reading cannot be lower than the previous reading, and the new number cannot be reused (132.203333ms)
+  ✔ the replacement is audited and appears in the treasurer’s review list (213.320334ms)
+  ✔ a meter that was replaced cannot be read again, and cannot be estimated (135.69675ms)
+✔ a meter replaced mid-month (612.417458ms)
+▶ the source meter
+  ✔ records water produced as the difference to the previous reading; the reader cannot change it, the treasurer can with a reason (126.357083ms)
+✔ the source meter (126.470167ms)
+▶ the dashboard
+  ✔ billed, collected, the collection rate and the amount owed add up as written (143.118125ms)
+  ✔ non-revenue water is produced minus billed, as a number and a percentage, with its caveat (121.285666ms)
+  ✔ without a source reading there is no non-revenue figure, and the close says so (118.798792ms)
+  ✔ top consumers, the six-month trend and a past month’s frozen figures (126.51025ms)
+  ✔ the viewer sees it, the reader does not; the counts include what needs a person (117.592ms)
+✔ the dashboard (628.178875ms)
+▶ customers, a customer’s own account, reminders and the tariff in words
+  ✔ the staff list filters by text and by owing, and detail carries the statement and usage (117.127083ms)
+  ✔ a customer sees only their own account, with the first name, plot, bills, balance, receipts and what is overdue (118.16325ms)
+  ✔ reminder drafts name the account and the amount overdue, and send nothing (117.317583ms)
+  ✔ the tariff in words, and the structure with its history (117.635166ms)
+✔ customers, a customer’s own account, reminders and the tariff in words (470.4675ms)
+▶ faults
+  ✔ a reader reports one by zone, the treasurer resolves it with a note, and a resolved one cannot change (115.594667ms)
+  ✔ a kind, a zone and an account are checked (116.011667ms)
+✔ faults (231.77075ms)
+▶ the demo seed
+  ✔ builds a scheme whose books agree, with an intact audit trail (216.864875ms)
+  ✔ has three closed months and the current one open (199.74375ms)
+  ✔ leaves route 1 to be read and routes 2 and 3 submitted, with items for the treasurer to review (204.06325ms)
+  ✔ shows the cases the guided path needs: arrears, a disconnection, a reconnection, an open dispute, faults (208.163875ms)
+  ✔ past months show believable non-revenue water around 30 % (212.3605ms)
+✔ the demo seed (1042.105334ms)
+▶ the in-page simulator
+  ✔ success: pending, then succeeded with a SIM receipt; the receipt is not shown before success (1.375834ms)
+  ✔ every scenario ends where the gateway documents it (0.973709ms)
+  ✔ has the real gateway's idempotency rule, and no amount cap (0.475375ms)
+✔ the in-page simulator (3.441708ms)
+▶ parseStatement
+  ✔ reads a normal row: receipt, Nairobi time, whole shillings, account text, masked payer (1.608416ms)
+  ✔ skips money out, failed rows and rows with nothing paid in, with a reason (0.144667ms)
+  ✔ reports unreadable rows with their line number instead of dropping them (0.24525ms)
+  ✔ accepts the aliases and a different date layout, and a missing phone (0.128875ms)
+  ✔ names the missing columns, and refuses empty, oversize and over-long input (1.394667ms)
+✔ parseStatement (4.181792ms)
+▶ csv
+  ✔ parses quotes, doubled quotes, CRLF, embedded newlines and a BOM (0.09175ms)
+  ✔ writes cells that a spreadsheet cannot run as a formula (0.121375ms)
+✔ csv (0.27225ms)
+▶ paybill statement import
+  ✔ matches by account number however it was typed, and applies the money once (131.745875ms)
+  ✔ importing the same file again changes nothing (113.8815ms)
+  ✔ a wrong account number gets suggestions a person must choose from; nothing is applied on its own (119.145917ms)
+  ✔ a blank or unknown account number is an exception, not a guess (116.595542ms)
+  ✔ parking leaves the money in unidentified receipts with a reason; dismissing is for rows that hold no money (120.638417ms)
+  ✔ unreadable rows are listed with a line and a reason; money going out and failed rows are skipped, never dropped (119.850792ms)
+  ✔ refuses a file that is too big, empty, or without the needed columns (129.54475ms)
+  ✔ a payer’s phone number is kept masked, and a payer’s name is never read (116.2415ms)
+  ✔ the sample statement shows every outcome, and a payment dated in a closed month is booked in the open one with a note (122.088833ms)
+✔ paybill statement import (1090.764583ms)
+▶ computeCharge: worked examples (the sample tariff)
+  ✔ 0 m3 costs KES 120 (1.058709ms)
+  ✔ 1 m3 costs KES 160 (0.063875ms)
+  ✔ 6 m3 costs KES 360 (0.055875ms)
+  ✔ 7 m3 costs KES 440 (0.037959ms)
+  ✔ 8 m3 costs KES 520 (0.034458ms)
+  ✔ 20 m3 costs KES 1480 (0.036958ms)
+  ✔ 21 m3 costs KES 1610 (0.037875ms)
+  ✔ 25 m3 costs KES 2130 (0.038625ms)
+  ✔ lines name only the bands touched, with the metres in each (0.831375ms)
+  ✔ labels read as a customer would say them (0.186208ms)
+✔ computeCharge: worked examples (the sample tariff) (3.180209ms)
+▶ computeCharge: properties
+  ✔ use is never negative, so no charge is below the standing charge (2.822209ms)
+  ✔ a negative or fractional use is refused (0.327ms)
+  ✔ the total is monotone: more water never costs less (1.286667ms)
+  ✔ the total equals the standing charge plus the sum of the band lines (1.065417ms)
+  ✔ band metres add up to the use: nothing is dropped and nothing is counted twice (1.124958ms)
+  ✔ boundaries are continuous: one more cubic metre costs exactly the rate of the band it falls in (0.97475ms)
+  ✔ every amount is a whole number of shillings, whatever the tariff (0.799416ms)
+  ✔ the largest bill the limits allow stays inside the database amount check (0.045834ms)
+✔ computeCharge: properties (8.586084ms)
+▶ validateTariff: a gap or an overlap cannot be stored
+  ✔ the sample is valid (0.108959ms)
+  ✔ refuses bands out of order (0.120083ms)
+  ✔ refuses a repeated limit (an overlap) (0.045584ms)
+  ✔ refuses no open last band (0.032916ms)
+  ✔ refuses an open band in the middle (0.041542ms)
+  ✔ refuses a fractional limit (0.032292ms)
+  ✔ refuses a negative rate (0.035833ms)
+  ✔ refuses a fractional rate (0.03ms)
+  ✔ refuses a negative standing charge (0.034541ms)
+  ✔ refuses no bands (0.030167ms)
+  ✔ refuses too many bands (0.032875ms)
+✔ validateTariff: a gap or an overlap cannot be stored (0.646625ms)
+▶ assessReading
+  ✔ a normal reading gives the use and no flags (1.160417ms)
+  ✔ a reading lower than the previous one is refused, with the previous reading to show (0.058625ms)
+  ✔ equal to the previous is zero use (0.093042ms)
+  ✔ not a whole number, negative, or past the meter digits is refused (0.079959ms)
+  ✔ a jump of more than 10,000 m3 is a typing mistake (0.039458ms)
+  ✔ high use is flagged only above three times the average and above the floor (0.058916ms)
+  ✔ use after an estimated month is judged against the months it covers (0.045875ms)
+  ✔ zero use is flagged for a customer who normally uses water; not for one who normally uses none (0.046083ms)
+  ✔ a first reading with no history has no flags (0.048833ms)
+  ✔ two estimates in a row raise a flag (0.040667ms)
+  ✔ property: use is never negative and equals value minus previous (1.599375ms)
+✔ assessReading (4.021084ms)
+▶ estimates
+  ✔ the estimate is the average of the latest three real uses, rounded half up (0.062167ms)
+  ✔ property: the estimate lies between the smallest and the largest recent use (0.748625ms)
+✔ estimates (0.855708ms)
+▶ roundHalfUp: the only rounding in the product
+  ✔ examples (0.062833ms)
+  ✔ property: within half of the exact quotient, and exact when divisible (0.469459ms)
+  ✔ refuses negatives, fractions and a zero divisor (0.199334ms)
+✔ roundHalfUp: the only rounding in the product (0.774875ms)
+▶ settleUse: estimates are trued up by volume (every cubic metre billed once)
+  ✔ an estimate that was too low is made up at the next real reading (0.089459ms)
+  ✔ an estimate that was too high leaves a credit in cubic metres, used against the next real use (0.034375ms)
+  ✔ with no estimates a real reading bills exactly the meter movement (0.0255ms)
+  ✔ property: billed use minus remaining credit equals the meter movement (no water billed twice or lost) (1.441625ms)
+  ✔ property: a bill is never negative (0.557541ms)
+✔ settleUse: estimates are trued up by volume (every cubic metre billed once) (2.203291ms)
+ℹ tests 315
+ℹ suites 70
+ℹ pass 315
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 38703.516542
+ℹ start of coverage report
+ℹ ------------------------------------------------------------------------------------------------------------------------------
+ℹ file                  | line % | branch % | funcs % | uncovered lines
+ℹ ------------------------------------------------------------------------------------------------------------------------------
+ℹ src                   |        |          |         | 
+ℹ  domain               |        |          |         | 
+ℹ   ageing.ts           | 100.00 |   100.00 |  100.00 | 
+ℹ   csv.ts              | 100.00 |   100.00 |  100.00 | 
+ℹ   fuzzy.ts            | 100.00 |   100.00 |  100.00 | 
+ℹ   statement.ts        | 100.00 |    97.62 |  100.00 | 
+ℹ   tariff.ts           |  99.16 |    97.37 |  100.00 | 80
+ℹ   usage.ts            | 100.00 |   100.00 |  100.00 | 
+ℹ   water.ts            | 100.00 |   100.00 |  100.00 | 
+ℹ  server               |        |          |         | 
+ℹ   audit.ts            | 100.00 |   100.00 |  100.00 | 
+ℹ   bootstrap.ts        | 100.00 |    28.57 |   33.33 | 
+ℹ   context.ts          | 100.00 |    92.86 |  100.00 | 
+ℹ   crypto.ts           | 100.00 |   100.00 |  100.00 | 
+ℹ   db                  |        |          |         | 
+ℹ    init.ts            | 100.00 |    87.50 |  100.00 | 
+ℹ    nodeSqlite.ts      | 100.00 |   100.00 |  100.00 | 
+ℹ    schema.ts          | 100.00 |   100.00 |  100.00 | 
+ℹ    sqljs.ts           | 100.00 |    87.50 |  100.00 | 
+ℹ    types.ts           | 100.00 |    87.50 |  100.00 | 
+ℹ   gateway             |        |          |         | 
+ℹ    http.ts            | 100.00 |    96.61 |  100.00 | 
+ℹ    simulator.ts       | 100.00 |    96.30 |  100.00 | 
+ℹ    types.ts           | 100.00 |   100.00 |  100.00 | 
+ℹ   http                |        |          |         | 
+ℹ    app.ts             |  95.89 |    86.82 |   98.84 | 91-110 177
+ℹ    cookies.ts         | 100.00 |    90.91 |  100.00 | 
+ℹ   journal.ts          |  97.33 |    82.14 |   90.91 | 27-28 53-54
+ℹ   queries.ts          |  98.71 |    80.65 |   92.86 | 126-127
+ℹ   seed.ts             | 100.00 |    97.53 |  100.00 | 
+ℹ   services            |        |          |         | 
+ℹ    accounts.ts        | 100.00 |    93.75 |  100.00 | 
+ℹ    adjustments.ts     |  97.16 |    83.93 |  100.00 | 28-29 31-32 156-157 291-292 318-319
+ℹ    auth.ts            | 100.00 |    94.37 |  100.00 | 
+ℹ    billing.ts         |  98.61 |    86.21 |  100.00 | 61-65
+ℹ    customer.ts        |  99.03 |    84.35 |   96.67 | 361 363 367 391-392 697-698
+ℹ    disconnections.ts  | 100.00 |   100.00 |  100.00 | 
+ℹ    faults.ts          | 100.00 |    95.65 |  100.00 | 
+ℹ    imports.ts         |  99.50 |    88.46 |  100.00 | 330-331
+ℹ    payments.ts        |  99.24 |    84.44 |  100.00 | 125-126
+ℹ    periods.ts         | 100.00 |    95.56 |  100.00 | 
+ℹ    privacy.ts         | 100.00 |    92.31 |  100.00 | 
+ℹ    readings.ts        |  96.38 |    85.03 |  100.00 | 175-176 179-180 342-349 351-352 407-410 417-418 424-428 511-515 951-955
+ℹ    reports.ts         | 100.00 |    80.00 |  100.00 | 
+ℹ    setup.ts           |  93.50 |    73.33 |  100.00 | 90-94 142-145 148-151
+ℹ  shared               |        |          |         | 
+ℹ   demoAccounts.ts     | 100.00 |   100.00 |  100.00 | 
+ℹ   errors.ts           |  97.96 |   100.00 |   75.00 | 48
+ℹ   money.ts            |  95.56 |   100.00 |   81.82 | 65-66 77-78
+ℹ   sampleStatement.ts  | 100.00 |   100.00 |  100.00 | 
+ℹ   time.ts             |  96.63 |    93.62 |   76.92 | 21-22 24-25 165-166
+ℹ ------------------------------------------------------------------------------------------------------------------------------
+ℹ all files             |  98.62 |    90.22 |   96.91 | 
+ℹ ------------------------------------------------------------------------------------------------------------------------------
+ℹ end of coverage report
