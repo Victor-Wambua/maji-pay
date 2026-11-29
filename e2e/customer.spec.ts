@@ -8,10 +8,14 @@ test.describe('the household', () => {
     await page.getByLabel('Account number').fill('KJ-0103');
     await page.getByLabel('Registered phone number').fill('0712 999 999');
     await page.getByRole('button', { name: 'Open my account' }).click();
-    await expect(page.getByText('We could not match that account number and phone number.')).toBeVisible();
+    await expect(
+      page.locator('#main').getByText('We could not match that account number and phone number.'),
+    ).toBeVisible();
     await page.getByLabel('Account number').fill('KJ-9999');
     await page.getByRole('button', { name: 'Open my account' }).click();
-    await expect(page.getByText('We could not match that account number and phone number.')).toBeVisible();
+    await expect(
+      page.locator('#main').getByText('We could not match that account number and phone number.'),
+    ).toBeVisible();
   });
 
   test('pays by mock prompt: the request carries the account number as the reference and an idempotency key', async ({

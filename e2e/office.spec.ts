@@ -38,7 +38,7 @@ test.describe('roles in the office', () => {
     await card.getByRole('button', { name: 'Approve disconnection' }).click();
     await expect(page.getByText('KJ-0106').first()).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Disconnected, waiting for payment' })).toBeVisible();
-    await expect(page.getByRole('row', { name: /KJ-0106/ })).toBeVisible();
+    await expect(page.getByRole('row', { name: /KJ-0106/ }).first()).toBeVisible();
   });
 
   test('the tariff form refuses a gap and says which band is wrong', async ({ page }) => {

@@ -134,7 +134,9 @@ a device clock check, resubmission); I have not built or tested one.
 ## ADR-13: Dependencies
 
 Runtime: `react`, `react-dom`, `hono`, `sql.js`, `@noble/hashes` (scrypt, HMAC, SHA-256 in pure JS so the same code
-runs in Node and the browser). Everything else is development tooling. No router, no state library, no CSS framework, no
+runs in Node and the browser). Everything else is development tooling. Lighthouse, axe and Playwright are dev dependencies so the
+measurements are reproducible; Lighthouse pulls in a Sentry client under the source-available FSL-1.1-Apache-2.0 licence, which is
+recorded as a dev-only exception in `scripts/licenses.ts` (never shipped, converts to Apache-2.0 after two years). No router, no state library, no CSS framework, no
 date library (`Intl` and 30 lines of arithmetic). `npm audit` and licences are recorded under `docs/measurements/`.
 
 ## ADR-14: PIN hashing parameters
@@ -151,3 +153,23 @@ are recorded in `docs/measurements/` once measured. Tests lower N for speed and 
 4. **A void or reassign path for a mistakenly resolved payment** (reverse and re-allocate, both audited).
 5. **Kiswahili.** The strings module is ready; the translation is not done.
 6. **A real paybill statement sample** to validate the CSV column aliases against.
+
+## ADR-15 (added during the build): a month cannot close while a prompt is waiting
+
+**Context.** The brief lists "a callback late after month close" as a failure mode. Working through it showed that a prompt which
+is still pending when the manager closes the month would later book into a month nobody was looking at.
+**Decision.** Closing is blocked while any prompt is `sending` or `awaiting` (the page says how many). A prompt that the app gave
+up on (after 15 minutes) and that the gateway later reports as a success is never applied by itself: it becomes a `late_success`
+exception, and recording it (by importing the statement) books it in the month that is open **then**, with a note naming the
+month it was paid in.
+**Consequences.** The only way money reaches a closed month's accounts is through a person. A manager who really must close with a
+prompt pending has to wait out the 15-minute window.
+
+## ADR-16 (added during the build): the reading entry is compact on purpose
+
+**Context.** The first reading screen put the field and the primary button 570 px down a 360 px phone, below the keypad.
+**Decision.** The banner collapses to a line on phones; the screen title is the account number; the last reading and usual use
+sit on one line; the live use sits between the field and the button; the keypad's Next key saves. A test fixes the layout at 480 px
+of height.
+**Consequences.** Less explanation on the screen (the label carries the hint); more reliance on the keypad key. Both are noted in
+`docs/UX-REVIEW.md`.

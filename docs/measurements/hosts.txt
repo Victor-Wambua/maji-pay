@@ -1,0 +1,10 @@
+Hosts contacted by a browser session that opens the home page, signs in as a customer, pays through the mock gateway,
+signs in as the treasurer and as the reader. Logged by e2e/privacy.spec.ts.
+
+127.0.0.1:4817 (this site): 29 requests
+mpesa-gateway.victorwambua004.workers.dev (the owner's mock M-Pesa gateway, faked by the test): 4 requests
+
+Resource types: document 2, fetch 6, other 2, script 21, stylesheet 2
+Fonts, analytics, CDNs and embeds: none requested.
+
+Content-Security-Policy present in the page (build): yes

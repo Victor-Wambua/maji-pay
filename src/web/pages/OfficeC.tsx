@@ -551,6 +551,7 @@ function ReportFault({ onSent }: { onSent: () => void }) {
 
 export function Disconnections() {
   const v = useResource(() => staff.get<DisconnectionView>('disconnections'), 'disc');
+  const reminders = useResource(() => staff.get<Reminder[]>('reminders'), 'reminders');
   return (
     <OfficePage title={S.office.disconnectTitle}>
       {(user) => (
@@ -646,6 +647,34 @@ export function Disconnections() {
                   )}
                 </section>
 
+                <section className="section stack" aria-labelledby="h-remind">
+                  <h2 id="h-remind">{S.office.remindersHead}</h2>
+                  <p className="prose muted">{S.office.remindersBody}</p>
+                  <Async resource={reminders}>
+                    {(rows) =>
+                      rows.length === 0 ? (
+                        <p className="muted">{S.office.remindersNone}</p>
+                      ) : (
+                        <Table caption={S.office.remindersCaption}>
+                          <THead>
+                            <Th>{S.office.account}</Th>
+                            <Th>{S.office.name}</Th>
+                            <Th num>{S.office.overdue}</Th>
+                            <Th>
+                              <span className="vh">{S.office.remindCopy}</span>
+                            </Th>
+                          </THead>
+                          <TBody>
+                            {rows.map((r) => (
+                              <ReminderRow key={r.connectionId} r={r} />
+                            ))}
+                          </TBody>
+                        </Table>
+                      )
+                    }
+                  </Async>
+                </section>
+
                 <section className="section stack" aria-labelledby="h-ready">
                   <h2 id="h-ready">{S.office.readyHead}</h2>
                   {x.readyToReconnect.length === 0 ? (
@@ -669,6 +698,45 @@ export function Disconnections() {
         </>
       )}
     </OfficePage>
+  );
+}
+
+interface Reminder {
+  connectionId: number;
+  accountNo: string;
+  name: string;
+  overdue: number;
+  text: string;
+}
+
+function ReminderRow({ r }: { r: Reminder }) {
+  const announce = useAnnounce();
+  const [copied, setCopied] = useState(false);
+  return (
+    <Tr>
+      <Td label={S.office.account}>
+        <span className="mono">{r.accountNo}</span>
+      </Td>
+      <Td label={S.office.name}>{r.name}</Td>
+      <Td label={S.office.overdue} num>
+        {kes(r.overdue)}
+      </Td>
+      <Td label={S.office.remindCopy}>
+        <button
+          type="button"
+          className="btn link"
+          onClick={() => {
+            void navigator.clipboard?.writeText(r.text).then(() => {
+              setCopied(true);
+              announce.say(S.office.remindCopied);
+            });
+          }}
+        >
+          {copied ? S.office.remindCopied : S.office.remindCopy}
+          <span className="vh"> {r.accountNo}</span>
+        </button>
+      </Td>
+    </Tr>
   );
 }
 

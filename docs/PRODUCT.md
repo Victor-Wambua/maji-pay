@@ -117,7 +117,7 @@ refuses a backwards reading).
 - Time from the last reading submitted to bills generated: under 15 minutes for 200 connections.
 - Share of payments matched without a person: above 90 % (depends entirely on how customers type account numbers).
 - Number of wrong-account payments waiting more than 7 days: zero.
-- Non-revenue water as a percentage, tracked monthly. The sample's 29 % is invented.
+- Non-revenue water as a percentage, tracked monthly. The sample's figure (about 30 %) is invented.
 
 ## 8. Regulatory and ethical notes
 

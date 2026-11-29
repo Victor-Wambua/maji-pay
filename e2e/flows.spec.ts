@@ -38,7 +38,9 @@ test.describe('the guided path, start to finish', () => {
     await signIn(page, 'treasurer', '/office/payments');
     await page.getByRole('button', { name: 'Load the sample statement' }).click();
     await page.getByRole('button', { name: 'Import', exact: true }).click();
-    await expect(page.getByText(/Applied \d+\. Already recorded \d+\. To check \d+/)).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: /^Applied \d+\. Already recorded \d+\. To check \d+/ }),
+    ).toBeVisible();
     await page.goto('/#/office/check');
     const card = page.locator('li.review-card').filter({ hasText: 'KJ-0280' });
     await expect(card.getByText('Two characters swapped')).toBeVisible();

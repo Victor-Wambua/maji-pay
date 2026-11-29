@@ -2,6 +2,10 @@ import { customerSignIn, signIn } from './support/app.ts';
 import { expect, test } from './support/fixtures.ts';
 
 test.describe('keyboard only', () => {
+  test.skip(
+    ({ browserName }) => browserName === 'webkit',
+    'Safari does not Tab to links and buttons unless the user turns that on in its settings, so Tab-order tests do not apply to WebKit',
+  );
   test('the skip link is first, and moves focus to the main region', async ({ page }) => {
     await page.goto('/#/');
     await page.waitForSelector('#page-title');

@@ -15,8 +15,12 @@ const ok =
 const by = new Map<string, { prod: string[]; dev: string[] }>();
 const bad: string[] = [];
 const exceptions: string[] = [];
-/** Build and test tools under MPL-2.0 (a file-level licence), used unmodified and never shipped in the built site. */
-const DEV_EXCEPTIONS = /^(axe-core|@axe-core\/playwright|lightningcss(-.*)?)$/;
+/**
+ * Build and test tools used unmodified and never shipped in the built site: MPL-2.0 (a file-level licence) for axe and
+ * lightningcss, and the source-available FSL-1.1-Apache-2.0 (converts to Apache-2.0 after two years; its restriction is on
+ * competing with the licensor's own service) for the Sentry client that Lighthouse depends on.
+ */
+const DEV_EXCEPTIONS = /^(axe-core|@axe-core\/playwright|lightningcss(-.*)?|sentry)$/;
 
 for (const [path, e] of Object.entries(lock.packages)) {
   if (path === '') continue;

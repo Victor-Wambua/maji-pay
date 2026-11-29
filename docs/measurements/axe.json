@@ -1,0 +1,923 @@
+{
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa"
+  ],
+  "rows": [
+    {
+      "view": "home",
+      "width": 320,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "guide",
+      "width": 320,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "signin",
+      "width": 320,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "customer-signin",
+      "width": 320,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "customer-signin-errors",
+      "width": 320,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "reader-routes",
+      "width": 320,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "reader-round-empty",
+      "width": 320,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "reader-entry-flagged",
+      "width": 320,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "reader-entry-error",
+      "width": 320,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "reader-estimate-dialog",
+      "width": 320,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "reader-round-partial",
+      "width": 320,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "reader-round-submitted",
+      "width": 320,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "office-dashboard-before-bills",
+      "width": 320,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "office-readings",
+      "width": 320,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "office-readings-billed",
+      "width": 320,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "office-bills",
+      "width": 320,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "office-dashboard",
+      "width": 320,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "office-customers",
+      "width": 320,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "office-payments",
+      "width": 320,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "office-bill",
+      "width": 320,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "office-customers-empty",
+      "width": 320,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "office-customer",
+      "width": 320,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "office-payments-imported",
+      "width": 320,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "office-check",
+      "width": 320,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "office-disconnections",
+      "width": 320,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "office-month",
+      "width": 320,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "signin-after-signout",
+      "width": 320,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "customer-account",
+      "width": 320,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "customer-confirming",
+      "width": 320,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "customer-paid",
+      "width": 320,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "customer-receipt",
+      "width": 320,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "customer-statement",
+      "width": 320,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "customer-bill",
+      "width": 320,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "manager-month",
+      "width": 320,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "manager-check",
+      "width": 320,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "manager-activity",
+      "width": 320,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "committee-dashboard",
+      "width": 320,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "signin-session-ended",
+      "width": 320,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "home",
+      "width": 320,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "guide",
+      "width": 320,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "signin",
+      "width": 320,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "customer-signin",
+      "width": 320,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "customer-signin-errors",
+      "width": 320,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "reader-routes",
+      "width": 320,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "reader-round-empty",
+      "width": 320,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "reader-entry-flagged",
+      "width": 320,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "reader-entry-error",
+      "width": 320,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "reader-estimate-dialog",
+      "width": 320,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "reader-round-partial",
+      "width": 320,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "reader-round-submitted",
+      "width": 320,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "office-dashboard-before-bills",
+      "width": 320,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "office-readings",
+      "width": 320,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "office-readings-billed",
+      "width": 320,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "office-bills",
+      "width": 320,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "office-dashboard",
+      "width": 320,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "office-customers",
+      "width": 320,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "office-payments",
+      "width": 320,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "office-bill",
+      "width": 320,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "office-customers-empty",
+      "width": 320,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "office-customer",
+      "width": 320,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "office-payments-imported",
+      "width": 320,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "office-check",
+      "width": 320,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "office-disconnections",
+      "width": 320,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "office-month",
+      "width": 320,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "signin-after-signout",
+      "width": 320,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "customer-account",
+      "width": 320,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "customer-confirming",
+      "width": 320,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "customer-paid",
+      "width": 320,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "customer-receipt",
+      "width": 320,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "customer-statement",
+      "width": 320,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "customer-bill",
+      "width": 320,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "manager-month",
+      "width": 320,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "manager-check",
+      "width": 320,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "manager-activity",
+      "width": 320,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "committee-dashboard",
+      "width": 320,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "signin-session-ended",
+      "width": 320,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "home",
+      "width": 1440,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "guide",
+      "width": 1440,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "signin",
+      "width": 1440,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "customer-signin",
+      "width": 1440,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "customer-signin-errors",
+      "width": 1440,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "reader-routes",
+      "width": 1440,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "reader-round-empty",
+      "width": 1440,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "reader-entry-flagged",
+      "width": 1440,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "reader-entry-error",
+      "width": 1440,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "reader-estimate-dialog",
+      "width": 1440,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "reader-round-partial",
+      "width": 1440,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "reader-round-submitted",
+      "width": 1440,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "office-dashboard-before-bills",
+      "width": 1440,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "office-readings",
+      "width": 1440,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "office-readings-billed",
+      "width": 1440,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "office-bills",
+      "width": 1440,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "office-dashboard",
+      "width": 1440,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "office-customers",
+      "width": 1440,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "office-payments",
+      "width": 1440,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "office-bill",
+      "width": 1440,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "office-customers-empty",
+      "width": 1440,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "office-customer",
+      "width": 1440,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "office-payments-imported",
+      "width": 1440,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "office-check",
+      "width": 1440,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "office-disconnections",
+      "width": 1440,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "office-month",
+      "width": 1440,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "signin-after-signout",
+      "width": 1440,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "customer-account",
+      "width": 1440,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "customer-confirming",
+      "width": 1440,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "customer-paid",
+      "width": 1440,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "customer-receipt",
+      "width": 1440,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "customer-statement",
+      "width": 1440,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "customer-bill",
+      "width": 1440,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "manager-month",
+      "width": 1440,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "manager-check",
+      "width": 1440,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "manager-activity",
+      "width": 1440,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "committee-dashboard",
+      "width": 1440,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "signin-session-ended",
+      "width": 1440,
+      "scheme": "light",
+      "violations": []
+    },
+    {
+      "view": "home",
+      "width": 1440,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "guide",
+      "width": 1440,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "signin",
+      "width": 1440,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "customer-signin",
+      "width": 1440,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "customer-signin-errors",
+      "width": 1440,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "reader-routes",
+      "width": 1440,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "reader-round-empty",
+      "width": 1440,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "reader-entry-flagged",
+      "width": 1440,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "reader-entry-error",
+      "width": 1440,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "reader-estimate-dialog",
+      "width": 1440,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "reader-round-partial",
+      "width": 1440,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "reader-round-submitted",
+      "width": 1440,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "office-dashboard-before-bills",
+      "width": 1440,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "office-readings",
+      "width": 1440,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "office-readings-billed",
+      "width": 1440,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "office-bills",
+      "width": 1440,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "office-dashboard",
+      "width": 1440,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "office-customers",
+      "width": 1440,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "office-payments",
+      "width": 1440,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "office-bill",
+      "width": 1440,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "office-customers-empty",
+      "width": 1440,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "office-customer",
+      "width": 1440,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "office-payments-imported",
+      "width": 1440,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "office-check",
+      "width": 1440,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "office-disconnections",
+      "width": 1440,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "office-month",
+      "width": 1440,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "signin-after-signout",
+      "width": 1440,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "customer-account",
+      "width": 1440,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "customer-confirming",
+      "width": 1440,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "customer-paid",
+      "width": 1440,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "customer-receipt",
+      "width": 1440,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "customer-statement",
+      "width": 1440,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "customer-bill",
+      "width": 1440,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "manager-month",
+      "width": 1440,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "manager-check",
+      "width": 1440,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "manager-activity",
+      "width": 1440,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "committee-dashboard",
+      "width": 1440,
+      "scheme": "dark",
+      "violations": []
+    },
+    {
+      "view": "signin-session-ended",
+      "width": 1440,
+      "scheme": "dark",
+      "violations": []
+    }
+  ]
+}

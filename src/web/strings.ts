@@ -631,6 +631,13 @@ export const S = {
     reconnect: 'Reconnect',
     reconnectNote: 'Note',
     decisionDone: 'Recorded.',
+    remindersHead: 'Reminder texts to send yourself',
+    remindersBody:
+      'The product sends nothing and holds no full phone numbers. Copy a text and send it from your own phone, before the supply is affected.',
+    remindersNone: 'No account is overdue.',
+    remindersCaption: 'Draft reminders for accounts that are overdue',
+    remindCopy: 'Copy the text',
+    remindCopied: 'Copied',
 
     monthTitle: 'Month and set-up',
     closeHead: 'Close the month',
