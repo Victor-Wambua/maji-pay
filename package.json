@@ -1,0 +1,62 @@
+{
+  "name": "maji-pay",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Community water billing: meter readings to tiered bills, collected by M-Pesa prompt, with non-revenue water on the dashboard.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4817",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "node --import ./tests/guard.ts --test --test-concurrency=1 \"tests/**/*.test.ts\"",
+    "test:sqljs": "MAJI_TEST_DB=sqljs node --import ./tests/guard.ts --test --test-concurrency=1 \"tests/**/*.test.ts\"",
+    "coverage": "node --import ./tests/guard.ts --test --experimental-test-coverage --test-coverage-include=\"src/domain/**\" --test-coverage-include=\"src/server/**\" --test-coverage-include=\"src/shared/**\" --test-coverage-lines=90 --test-coverage-branches=90 --test-concurrency=1 \"tests/**/*.test.ts\"",
+    "test:e2e": "playwright test",
+    "check": "npm run typecheck && npm run lint && npm test && npm run test:sqljs",
+    "assets": "node scripts/assets.ts",
+    "axe": "node scripts/axe.ts",
+    "contrast": "node scripts/contrast.ts",
+    "perf": "node scripts/perf.ts",
+    "lighthouse": "node scripts/lighthouse.ts",
+    "screenshots": "node scripts/screenshots.ts",
+    "licenses": "node scripts/licenses.ts",
+    "secret-scan": "node scripts/secret-scan.ts",
+    "links": "node scripts/check-links.ts",
+    "dry-run": "node scripts/dry-run-pages.ts",
+    "api-doc": "node scripts/api-doc.ts",
+    "live-check": "node scripts/live-check.ts"
+  },
+  "dependencies": {
+    "@noble/hashes": "^2.4.0",
+    "hono": "^4.13.23",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sql.js": "^1.17.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/sql.js": "^1.16.1",
+    "@vitejs/plugin-react": "^6.3.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "fast-check": "^4.11.0",
+    "globals": "^17.14.0",
+    "lighthouse": "^13.6.0",
+    "prettier": "^3.10.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.4.0"
+  }
+}

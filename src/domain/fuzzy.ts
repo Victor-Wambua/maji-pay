@@ -1,5 +1,5 @@
 /**
- * Suggestions for a mistyped admission number. These are only ever shown to a person, who must choose one:
+ * Suggestions for a mistyped account number. These are only ever shown to a person, who must choose one:
  * nothing here is applied on its own, however close the match.
  */
 export type SuggestionReason =
@@ -13,7 +13,7 @@ export type SuggestionReason =
 
 export interface Candidate {
   id: number;
-  admission: string;
+  account: string;
 }
 
 export interface Suggestion extends Candidate {
@@ -69,7 +69,7 @@ function reasonFor(typed: string, real: string, distance: number): SuggestionRea
 
 /**
  * Up to `max` candidates within two edits (one edit when the number is three characters or shorter), closest
- * first, then by admission number so the order is stable. Short numbers are too easy to confuse for a two-edit
+ * first, then by account number so the order is stable. Short numbers are too easy to confuse for a two-edit
  * match to mean anything.
  */
 export function suggest(raw: string, candidates: readonly Candidate[], max = 3): Suggestion[] {
@@ -78,7 +78,7 @@ export function suggest(raw: string, candidates: readonly Candidate[], max = 3):
   const limit = typed.length <= 3 ? 1 : 2;
   const scored: Omit<Suggestion, 'ambiguous'>[] = [];
   for (const c of candidates) {
-    const real = normaliseAccount(c.admission);
+    const real = normaliseAccount(c.account);
     if (real === typed) continue; // an exact match is not a suggestion, it is a match
     const lookalikeTyped = [...typed].map((ch) => LOOKALIKE[ch] ?? ch).join('');
     const distance = Math.min(editDistance(typed, real), lookalikeTyped === real ? 1 : Infinity);
@@ -86,9 +86,9 @@ export function suggest(raw: string, candidates: readonly Candidate[], max = 3):
     const strippedMatch = stripped.length >= 3 && stripped === real.replace(/^[A-Z]+/, '');
     const d = strippedMatch ? Math.min(distance, 1) : distance;
     if (d > limit) continue;
-    scored.push({ id: c.id, admission: c.admission, distance: d, reason: reasonFor(typed, real, d) });
+    scored.push({ id: c.id, account: c.account, distance: d, reason: reasonFor(typed, real, d) });
   }
-  scored.sort((a, b) => a.distance - b.distance || a.admission.localeCompare(b.admission));
+  scored.sort((a, b) => a.distance - b.distance || a.account.localeCompare(b.account));
   const top = scored.slice(0, max);
   return top.map((s) => ({ ...s, ambiguous: scored.filter((o) => o.distance === s.distance).length > 1 }));
 }

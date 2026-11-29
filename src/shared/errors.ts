@@ -7,7 +7,7 @@ export type ErrorCode =
   | 'conflict'
   | 'rate_limited'
   | 'locked'
-  | 'term_closed'
+  | 'period_closed'
   | 'gateway_unreachable'
   | 'gateway_rejected'
   | 'too_large'
@@ -21,7 +21,7 @@ const STATUS: Record<ErrorCode, number> = {
   conflict: 409,
   rate_limited: 429,
   locked: 423,
-  term_closed: 409,
+  period_closed: 409,
   gateway_unreachable: 502,
   gateway_rejected: 422,
   too_large: 413,
